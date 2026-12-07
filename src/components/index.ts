@@ -1,5 +1,6 @@
 import { Banner } from './medias/banner';
 import { Bone } from './Bone';
+import { Chat } from './chat';
 import { CookieConsent } from './popups';
 import { Cropper, CropperRef } from './Cropper';
 import { Hovercard } from './Hovercard';
@@ -13,15 +14,16 @@ import { TsParticles } from './TsParticles';
 export type { CropperRef };
 
 export {
-    SplashScreen,
-    ProgressBar,
-    TsParticles,
+    Banner,
+    Bone,
+    Chat,
     CookieConsent,
     Cropper,
-    Bone,
+    Hovercard,
     Mock,
     Photo,
-    Banner,
     PicturePortal,
-    Hovercard,
+    ProgressBar,
+    SplashScreen,
+    TsParticles,
 }

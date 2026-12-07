@@ -1,7 +1,20 @@
-export const Dots = () => (
+import { clsx } from 'clsx';
+
+const Dot = ({ className, ...rest }: React.HTMLAttributes<HTMLSpanElement>) => (
+    <span
+        {...rest}
+        aria-hidden="true"
+        className={clsx(
+            'animated-dots',
+            className,
+        )}
+    />
+)
+
+export const Dots = ({ className, ...rest }: React.HTMLAttributes<HTMLSpanElement>) => (
     <>
-        <span aria-hidden="true" className="animated-dots"></span>
-        <span aria-hidden="true" className="animated-dots"></span>
-        <span aria-hidden="true" className="animated-dots"></span>
+        <Dot className={className} {...rest} />
+        <Dot className={className} {...rest} />
+        <Dot className={className} {...rest} />
     </>
 )
