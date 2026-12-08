@@ -8,6 +8,7 @@ import {
     ScreenWidthProvider,
     ThemeProvider,
     TitleProvider,
+    UserChatProvider,
     UserDraftsProvider,
     UserFlamesProvider,
     UserFollowingProvider,
@@ -60,6 +61,7 @@ const userProviders: ProviderComponent[] = [
     UserSubscriptionsProvider,
     UserProvider,
     UserNotificationsProvider,
+    UserChatProvider,
     TitleProvider,
 ]
 

@@ -19,3 +19,4 @@ export * from './UserSessionPreferencesContext';
 export * from './UserStoreContext';
 export * from './UserSubscriptionsContext';
 export * from './UserTagsContext';
+export * from './UserChatContext';
