@@ -26,3 +26,5 @@ export const createMessageFormSchema = z.object({
         .max(10, 'O histórico deve ter no máximo 10 mensagens.')
         .default([])
 })
+
+export type CreateMessageFormData = z.infer<typeof createMessageFormSchema>;
