@@ -19,7 +19,8 @@ export const createMessageFormSchema = z.object({
     noteId: z
         .string()
         .uuid()
-        .nullable(),
+        .nullable()
+        .default(null),
 
     history: z
         .array(chatMessageSchema)

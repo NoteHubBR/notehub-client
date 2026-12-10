@@ -1,4 +1,4 @@
-type Link = {
+export type Link = {
     type: 'HELP' | 'NOTE';
     target: string;
 }
