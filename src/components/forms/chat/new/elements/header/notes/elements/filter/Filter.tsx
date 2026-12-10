@@ -1,7 +1,10 @@
 import { clsx } from 'clsx';
 
-export const Filter = () => (
+type Props = React.InputHTMLAttributes<HTMLInputElement>;
+
+export const Filter = (props: Props) => (
     <input
+        {...props}
         type="text"
         placeholder='Filtrar por...'
         className={clsx(
