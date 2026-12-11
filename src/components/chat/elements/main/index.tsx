@@ -46,8 +46,7 @@ export const Main = () => {
                     <React.Fragment key={idx}>
                         <Message
                             key={idx}
-                            isResponse={h.role === 'ASSISTANT'}
-                            msg={h.content}
+                            history={h}
                         />
                         {h.links.length > 0 && h.links.map((l, idx) => (
                             <Message.Link

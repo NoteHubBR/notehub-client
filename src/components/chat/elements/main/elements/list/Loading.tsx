@@ -1,8 +1,9 @@
-import { Icon } from '@/components/icons';
 import { clsx } from 'clsx';
+import { Icon } from '@/components/icons';
 
 export const Loading = () => (
     <li
+        aria-hidden='true'
         className={clsx(
             'w-fit px-2.5 py-2 rounded-3xl rounded-bl-none',
             'bg-gradient-to-br',
