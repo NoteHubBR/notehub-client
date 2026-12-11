@@ -1,3 +1,3 @@
 export { Header } from './header';
-export { Textarea } from './Textarea';
+export { Input } from './input';
 export { Submit } from './Submit';

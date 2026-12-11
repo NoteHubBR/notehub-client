@@ -1,14 +1,15 @@
 import { clsx } from 'clsx';
-import { CreateMessageFormData } from '@/core';
+import { CreateMessageFormData, createMessageFormSchema, getSchemaStringConstraints } from '@/core';
 import { useFormContext } from 'react-hook-form';
 
 type Props = React.ComponentProps<'textarea'> & {
-    name: keyof CreateMessageFormData;
+    name: keyof typeof createMessageFormSchema.shape;
 }
 
 export const Textarea = ({ name, onKeyDown, ...rest }: Props) => {
 
     const { register, formState: { isSubmitting } } = useFormContext<CreateMessageFormData>();
+    const { max } = getSchemaStringConstraints(createMessageFormSchema, name);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         onKeyDown?.(e);
@@ -27,13 +28,18 @@ export const Textarea = ({ name, onKeyDown, ...rest }: Props) => {
                 'border-b dark:border-light/10 border-dark/20',
             )}
         >
-            <span className="sr-only">Mensagem</span>
+            <span className='sr-only'>Mensagem</span>
             <textarea
                 rows={1}
-                placeholder="Sua pergunta..."
+                placeholder='Sua pergunta...'
                 {...rest}
                 {...register(name)}
                 onKeyDown={handleKeyDown}
+                maxLength={max}
+                spellCheck={false}
+                autoComplete='off'
+                autoCorrect='off'
+                autoCapitalize='off'
                 className={clsx(
                     'resize-none outline-none [field-sizing:content]',
                     'overflow-y-auto scrollbar-desktop inmd:scrollbar-mobile',

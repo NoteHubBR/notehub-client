@@ -1,8 +1,8 @@
 import { ApiError } from '@/api';
 import { clsx } from 'clsx';
-import { CreateMessageFormData, createMessageFormSchema, handleFieldErrors, Token } from '@/core';
+import { CreateMessageFormData, createMessageFormSchema, ERROR_REPLIES, FALLBACK_REPLY, handleFieldErrors, Token } from '@/core';
 import { FormProvider, useForm } from 'react-hook-form';
-import { Header, Submit, Textarea } from './elements';
+import { Header, Input, Submit } from './elements';
 import { useApi, useChat } from '@/data/hooks';
 import { zodResolver } from '@hookform/resolvers/zod';
 
@@ -14,7 +14,17 @@ type Props = React.FormHTMLAttributes<HTMLFormElement> & {
 export const Form = ({ token, expanded, ...rest }: Props) => {
 
     const { chatService: { createMessage } } = useApi();
-    const { addStatus, addHistory, updateHistory, addContext, addId, noteId, context } = useChat();
+    const {
+        addStatus,
+        addUserMessage,
+        addAssistantMessage,
+        addContext,
+        addId,
+        updatePendingStatus,
+        status,
+        noteId,
+        context,
+    } = useChat();
 
     const createMessageForm = useForm<CreateMessageFormData>({
         resolver: zodResolver(createMessageFormSchema)
@@ -29,30 +39,25 @@ export const Form = ({ token, expanded, ...rest }: Props) => {
     } = createMessageForm;
 
     const onSubmit = async (data: CreateMessageFormData): Promise<void> => {
-        addHistory({
-            role: 'USER',
-            content: data.message,
-            links: [],
-            pending: true
-        });
+        const msg = data.message;
+        resetField('message');
+        addUserMessage(msg);
         try {
             const payload = { ...data, noteId, history: context };
             const { message, links } = await createMessage(token.access_token, payload);
             addStatus('online');
-            addContext(data.message, message);
-            addId(null);
-            addHistory({
-                role: 'ASSISTANT',
-                content: message,
-                links,
-                pending: false,
-            });
+            addContext(msg, message);
+            addAssistantMessage(message, { links });
         } catch (error) {
-            const { data } = error as ApiError;
-            if (Array.isArray(data)) return handleFieldErrors(data, setError);
+            const { response, data } = error as ApiError;
+            if (response.status === 400 && Array.isArray(data)) return handleFieldErrors(data, setError);
+            const reply = ERROR_REPLIES[response.status] ?? FALLBACK_REPLY;
+            if (reply.status) addStatus(reply.status);
+            if (reply.clearNoteId) addId(null);
+            if (reply.restoreMessage) setValue('message', msg);
+            addAssistantMessage(reply.content, { links: [], error: reply.error });
         } finally {
-            resetField('message');
-            updateHistory();
+            updatePendingStatus();
         }
     }
 
@@ -68,9 +73,14 @@ export const Form = ({ token, expanded, ...rest }: Props) => {
                 )}
             >
                 <Header expanded={expanded} />
-                <Textarea name='message' />
-                <div className='self-end'>
-                    <Submit disabled={isSubmitting} />
+                <Input.Textarea
+                    disabled={isSubmitting || status === 'busy' || status === 'offline'}
+                    name='message'
+                />
+                <div className='w-full flex items-center justify-between'>
+                    <Input.Counter name='message' />
+                    <Input.Error name='message' />
+                    <Submit disabled={isSubmitting || status === 'busy' || status === 'offline'} />
                 </div>
             </form>
         </FormProvider>

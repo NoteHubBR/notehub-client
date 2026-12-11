@@ -3,6 +3,11 @@
 import { Chat, Context, History, LowDetailNote } from '@/core';
 import { createContext, useCallback, useLayoutEffect, useRef, useState } from 'react';
 
+type AssistantOptions = {
+    links: History['links'];
+    error?: History['error'];
+}
+
 type Props = {
     status: Chat['status'];
     notes: Chat['notes'];
@@ -13,8 +18,9 @@ type Props = {
     addFromNote: (note: LowDetailNote) => void;
     addFromSuggestion: (note: LowDetailNote) => void;
     addId: (id: LowDetailNote['id'] | null) => void;
-    addHistory: (history: History) => void;
-    updateHistory: () => void;
+    addUserMessage: (content: string) => void;
+    addAssistantMessage: (content: string, options?: AssistantOptions) => void;
+    updatePendingStatus: () => void;
     addContext: (question: string, answer: string) => void;
     clearNote: () => void;
 }
@@ -31,7 +37,6 @@ export const UserChatProvider = ({ children }: { children: React.ReactNode }) =>
         role: 'ASSISTANT',
         content: 'Salve, como posso te ajudar?',
         links: [],
-        pending: false,
     }]);
 
     const noteIdRef = useRef<Chat['noteId']>(null);
@@ -63,11 +68,17 @@ export const UserChatProvider = ({ children }: { children: React.ReactNode }) =>
 
     const addId = (id: LowDetailNote['id'] | null): void => setNoteId(id);
 
-    const addHistory = (history: History) => {
-        setHistory(prev => [...prev, history]);
+    const pushHistory = (item: History) => setHistory(prev => [...prev, item]);
+
+    const addUserMessage = (content: string) => {
+        pushHistory({ role: 'USER', content, links: [], pending: true });
     }
 
-    const updateHistory = () => {
+    const addAssistantMessage = (content: string, { links = [], error }: AssistantOptions = { links: [] }) => {
+        pushHistory({ role: 'ASSISTANT', content, links, pending: false, error });
+    }
+
+    const updatePendingStatus = () => {
         setHistory(prev => {
             const index = prev.findLastIndex(item => item.role === 'USER');
             if (index === -1) return prev;
@@ -105,8 +116,9 @@ export const UserChatProvider = ({ children }: { children: React.ReactNode }) =>
             addFromNote,
             addFromSuggestion,
             addId,
-            addHistory,
-            updateHistory,
+            addUserMessage,
+            addAssistantMessage,
+            updatePendingStatus,
             addContext,
             clearNote,
         }}>
