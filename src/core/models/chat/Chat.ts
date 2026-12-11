@@ -8,7 +8,8 @@ export type Context = {
 
 export type History = Context & {
     links: Link[];
-    pending: boolean;
+    pending?: boolean;
+    error?: 'forbidden' | 'busy' | 'offline';
 }
 
 export type Chat = {
