@@ -1,5 +1,6 @@
 import { Chat, LowDetailNote } from '@/core';
 import { clsx } from 'clsx';
+import { CompositeItem } from '@ariakit/react';
 import { IconFileTextUp } from '@tabler/icons-react';
 
 type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
@@ -9,8 +10,9 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 
 export const Item = ({ fileId, note, ...rest }: Props) => (
     <li>
-        <button
+        <CompositeItem
             {...rest}
+            tabbable
             className={clsx(
                 'w-full p-1 rounded-xl',
                 'flex items-center gap-3',
@@ -39,6 +41,6 @@ export const Item = ({ fileId, note, ...rest }: Props) => (
             )}>
                 {note.name}
             </span>
-        </button>
+        </CompositeItem>
     </li>
 )
