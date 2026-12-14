@@ -16,17 +16,15 @@ export const Button = ({ expanded, ...rest }: Props) => {
             aria-label={label}
             className={clsx(
                 'group relative',
-                'p-1 rounded-full',
-                'dark:bg-light/5 bg-dark/5',
-                'dark:focus-visible:bg-light/10 focus-visible:bg-dark/10',
-                'dark:hover:bg-light/10 hover:bg-dark/10',
-                'dark:focus:bg-light/10 focus:bg-dark/10',
-                'transition-colors duration-100 ease-in-out',
+                expanded
+                    ? 'inmd:relative'
+                    : 'inmd:absolute inset-0'
             )}
         >
             <span
                 aria-hidden='true'
                 className={clsx(
+                    expanded ? 'inmd:block' : 'inmd:hidden',
                     'pointer-events-none select-none',
                     'absolute right-[125%] top-1/2 -translate-y-1/2',
                     'whitespace-nowrap',
@@ -41,17 +39,30 @@ export const Button = ({ expanded, ...rest }: Props) => {
             >
                 {label}
             </span>
-            <IconChevronUp
+            <span
                 aria-hidden='true'
-                size={18}
                 className={clsx(
-                    'dark:text-semilight text-semidark',
-                    'transition-all duration-[333ms] ease-in-out',
-                    expanded
-                        ? 'rotate-180'
-                        : 'rotate-0',
+                    expanded ? 'inmd:visible' : 'inmd:invisible',
+                    'block p-1 rounded-full',
+                    'dark:bg-light/5 bg-dark/5',
+                    'dark:group-hover:bg-light/10 group-hover:bg-dark/10',
+                    'dark:group-focus-visible:bg-light/20 group-focus-visible:bg-dark/20',
+                    'group-focus-visible:scale-90 group-hover:scale-90 group-active:scale-75',
+                    'transition-all duration-100 ease-in-out',
                 )}
-            />
+            >
+                <IconChevronUp
+                    size={18}
+                    className={clsx(
+                        'dark:text-semilight text-semidark',
+                        'transition-all duration-[333ms] ease-in-out',
+                        'inmd:transition-none inmd:duration-0',
+                        expanded
+                            ? 'rotate-180'
+                            : 'rotate-0',
+                    )}
+                />
+            </span>
         </button>
     )
 

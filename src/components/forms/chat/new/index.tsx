@@ -61,26 +61,30 @@ export const Form = ({ token, expanded, ...rest }: Props) => {
         }
     }
 
+    const isDisabled = isSubmitting || status === 'busy' || status === 'offline';
+
     return (
         <FormProvider {...createMessageForm}>
             <form
                 {...rest}
+                inert={!expanded}
                 onSubmit={handleSubmit(onSubmit)}
                 className={clsx(
+                    expanded ? 'flex' : 'hidden',
                     'p-4',
-                    'flex flex-col gap-2',
-                    '',
+                    'flex-col gap-2',
                 )}
             >
                 <Header expanded={expanded} />
                 <Input.Textarea
-                    disabled={isSubmitting || status === 'busy' || status === 'offline'}
+                    disabled={isDisabled}
+                    expanded={expanded}
                     name='message'
                 />
                 <div className='w-full flex items-center justify-between'>
                     <Input.Counter name='message' />
                     <Input.Error name='message' />
-                    <Submit disabled={isSubmitting || status === 'busy' || status === 'offline'} />
+                    <Submit disabled={isDisabled} />
                 </div>
             </form>
         </FormProvider>

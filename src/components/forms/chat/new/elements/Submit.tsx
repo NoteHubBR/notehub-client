@@ -5,20 +5,17 @@ type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     label?: string;
 }
 
-export const Submit = ({ label = 'Enviar', ...rest }: Props) => (
+export const Submit = ({ label = 'Enviar', disabled, ...rest }: Props) => (
     <button
         {...rest}
         type='submit'
+        disabled={disabled}
         aria-label={label}
         className={clsx(
             'group relative',
-            'w-fit p-1.5 rounded-full',
-            'flex items-center justify-center',
-            'dark:bg-light/5 bg-dark/5',
-            'dark:focus-visible:bg-light/10 focus-visible:bg-dark/10',
-            'dark:hover:bg-light/10 hover:bg-dark/10',
-            'dark:focus:bg-light/10 focus:bg-dark/10',
-            'transition-colors duration-100 ease-in-out',
+            disabled
+                ? 'pointer-events-none animate-pulse'
+                : 'pointer-events-auto animate-none'
         )}
     >
         <span
@@ -38,14 +35,25 @@ export const Submit = ({ label = 'Enviar', ...rest }: Props) => (
         >
             {label}
         </span>
-        <IconArrowUp
+        <span
             aria-hidden='true'
-            size={18}
             className={clsx(
-                'dark:text-semilight text-semidark',
-                'group-active:scale-90',
-                'transition-all ease-in-out',
+                'w-fit p-1.5 rounded-full',
+                'flex items-center justify-center',
+                'dark:bg-light/5 bg-dark/5',
+                'dark:group-hover:bg-light/10 group-hover:bg-dark/10',
+                'dark:group-focus-visible:bg-light/20 group-focus-visible:bg-dark/20',
+                'group-focus-visible:scale-90 group-hover:scale-90 group-active:scale-75',
+                'transition-all duration-100 ease-in-out',
             )}
-        />
+        >
+            <IconArrowUp
+                size={18}
+                className={clsx(
+                    'dark:text-semilight text-semidark',
+                    'transition-colors duration-[333ms] ease-in-out',
+                )}
+            />
+        </span>
     </button>
 )

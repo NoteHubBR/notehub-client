@@ -3,24 +3,31 @@ import { Message } from './elements';
 import { useChat } from '@/data/hooks';
 import React, { useEffect, useRef } from 'react';
 
-export const Main = () => {
+type Props = React.HTMLAttributes<HTMLElement> & {
+    expanded: boolean;
+}
+
+export const Main = ({ expanded, ...rest }: Props) => {
 
     const { history } = useChat();
 
     const bottomRef = useRef<HTMLLIElement>(null);
 
     useEffect(() => {
-        if (!bottomRef.current) return;
+        if (!expanded || !bottomRef.current) return;
         const element = bottomRef.current.parentElement;
         if (element) element.scrollTo({
             top: element.scrollHeight,
             behavior: 'smooth',
         })
-    }, [history])
+    }, [history, expanded])
 
     return (
         <main
+            {...rest}
+            inert={!expanded}
             className={clsx(
+                expanded ? 'flex' : 'hidden',
                 'relative',
                 'min-h-0',
                 'flex-1 flex flex-col',

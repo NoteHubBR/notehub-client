@@ -1,15 +1,20 @@
 import { clsx } from 'clsx';
 import { CreateMessageFormData, createMessageFormSchema, getSchemaStringConstraints } from '@/core';
 import { useFormContext } from 'react-hook-form';
+import { useEffect, useRef } from 'react';
 
 type Props = React.ComponentProps<'textarea'> & {
+    expanded: boolean;
     name: keyof typeof createMessageFormSchema.shape;
 }
 
-export const Textarea = ({ name, onKeyDown, ...rest }: Props) => {
+export const Textarea = ({ expanded, name, onKeyDown, disabled, ...rest }: Props) => {
 
     const { register, formState: { isSubmitting } } = useFormContext<CreateMessageFormData>();
+    const { ref, ...registration } = register(name);
     const { max } = getSchemaStringConstraints(createMessageFormSchema, name);
+
+    const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
     const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
         onKeyDown?.(e);
@@ -21,19 +26,29 @@ export const Textarea = ({ name, onKeyDown, ...rest }: Props) => {
         e.currentTarget.form?.requestSubmit();
     }
 
+    useEffect(() => {
+        if (!disabled && textareaRef.current) textareaRef.current.focus();
+    }, [disabled, expanded])
+
     return (
         <label
             className={clsx(
-                'block w-full cursor-text px-1.5 py-2',
+                disabled ? 'cursor-default' : 'cursor-text',
+                'block w-full px-1.5 py-2',
                 'border-b dark:border-light/10 border-dark/20',
             )}
         >
             <span className='sr-only'>Mensagem</span>
             <textarea
-                rows={1}
-                placeholder='Sua pergunta...'
                 {...rest}
-                {...register(name)}
+                {...registration}
+                ref={(element) => {
+                    ref(element);
+                    textareaRef.current = element;
+                }}
+                disabled={disabled}
+                rows={1}
+                placeholder={disabled ? '' : 'Sua pergunta...'}
                 onKeyDown={handleKeyDown}
                 maxLength={max}
                 spellCheck={false}
@@ -50,7 +65,7 @@ export const Textarea = ({ name, onKeyDown, ...rest }: Props) => {
                     'bg-transparent',
                 )}
             />
-        </label>
+        </label >
     )
 
 }

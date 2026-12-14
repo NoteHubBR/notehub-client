@@ -23,6 +23,7 @@ export const Item = ({ fileId, note, ...rest }: Props) => (
                     : [
                         'dark:text-light/50 text-dark/50',
                         'dark:hover:bg-light/10 hover:bg-dark/10',
+                        'dark:focus-within:bg-light/20 focus-within:bg-dark/20',
                     ],
             )}
         >

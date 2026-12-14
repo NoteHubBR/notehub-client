@@ -15,12 +15,7 @@ export const Toggler = ({ showHidden, ...rest }: Props) => {
                 {...rest}
                 aria-label={label}
                 type='button'
-                className={clsx(
-                    'group relative',
-                    'p-1 rounded-full',
-                    'dark:text-midlight text-middark',
-                    'dark:hover:bg-light/5 hover:bg-dark/5',
-                )}
+                className='group relative'
             >
                 <span
                     aria-hidden='true'
@@ -39,10 +34,24 @@ export const Toggler = ({ showHidden, ...rest }: Props) => {
                 >
                     {label}
                 </span>
-                {showHidden
-                    ? <IconEye aria-hidden='true' size={18} />
-                    : <IconEyeClosed aria-hidden='true' size={18} />
-                }
+                <span
+                    aria-hidden='true'
+                    className={clsx(
+                        'block',
+                        'p-1 rounded-full',
+                        'dark:text-midlight text-middark',
+                        'dark:bg-light/5 bg-dark/5',
+                        'dark:group-hover:bg-light/10 group-hover:bg-dark/10',
+                        'dark:group-focus-visible:bg-light/20 group-focus-visible:bg-dark/20',
+                        'group-focus-visible:scale-90 group-hover:scale-90 group-active:scale-75',
+                        'transition-all duration-100 ease-in-out',
+                    )}
+                >
+                    {showHidden
+                        ? <IconEye size={18} />
+                        : <IconEyeClosed size={18} />
+                    }
+                </span>
             </button>
         )
     )

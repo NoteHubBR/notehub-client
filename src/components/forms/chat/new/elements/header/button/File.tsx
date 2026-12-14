@@ -29,16 +29,24 @@ export const File = ({ icon: Icon, file, fileId, ...rest }: Props) => {
                         'dark:border-secondary border-primary',
                         'dark:text-secondary text-primary',
                         'dark:bg-dark bg-light',
-                        'dark:hover:border-light/20 hover:border-dark/20',
-                        'dark:hover:text-semilight/75 hover:text-semidark/75',
+                        'hover:border-dashed focus-visible:border-dashed',
+                        'dark:hover:text-secondary/75 hover:text-primary/75',
+                        'dark:hover:bg-transparent hover:bg-transparent',
+                        'dark:focus-visible:text-secondary/75 focus-visible:text-primary/75',
+                        'dark:focus-visible:bg-transparent focus-visible:bg-transparent',
                     ]
                     : [
                         'border-dashed',
                         'dark:border-light/20 border-dark/20',
                         'dark:text-semilight/75 text-semidark/75',
                         'dark:bg-transparent bg-transparent',
-                        'dark:hover:border-secondary/20 hover:border-primary/20',
-                        'dark:hover:text-secondary/75 hover:text-primary/75',
+                        'hover:border-solid focus-visible:border-solid',
+                        'dark:hover:border-light/20 hover:border-dark/20',
+                        'dark:hover:bg-dark hover:bg-light',
+                        'dark:hover:text-semilight/75 hover:text-semidark/75',
+                        'dark:focus-visible:border-light/20 focus-visible:border-dark/20',
+                        'dark:focus-visible:bg-dark focus-visible:bg-light',
+                        'dark:focus-visible:text-semilight/75 focus-visible:text-semidark/75',
 
                     ],
             )}

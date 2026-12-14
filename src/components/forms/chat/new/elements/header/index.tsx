@@ -4,7 +4,7 @@ import { Button } from './button';
 import { clsx } from 'clsx';
 import { IconFileTextDown, IconFileTextUp } from '@tabler/icons-react';
 import { LowDetailNote } from '@/core';
-import { Notes } from './notes';
+import { Notes } from '../dropdowns';
 import { useChat } from '@/data/hooks';
 import { useEffect, useRef, useState } from 'react';
 
@@ -64,7 +64,6 @@ export const Header = ({ expanded, ...rest }: Props) => {
                     attaching={attaching}
                     fileId={noteId}
                     addFromSuggestion={onSelectNote}
-                    addId={addId}
                 />
             </div>
             {notes && notes.map(note => (

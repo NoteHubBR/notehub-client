@@ -1,5 +1,5 @@
-import { IconPaperclip } from '@tabler/icons-react';
 import { clsx } from 'clsx';
+import { IconPaperclip } from '@tabler/icons-react';
 
 type Props = React.ButtonHTMLAttributes<HTMLButtonElement> & {
     label?: string;
@@ -10,16 +10,7 @@ export const Attach = ({ label = 'Anexar arquivo', ...rest }: Props) => (
         {...rest}
         type='button'
         aria-label={label}
-        className={clsx(
-            'group relative',
-            'w-fit p-1.5 rounded-full',
-            'flex items-center justify-center',
-            'dark:bg-light/5 bg-dark/5',
-            'dark:focus-visible:bg-light/10 focus-visible:bg-dark/10',
-            'dark:hover:bg-light/10 hover:bg-dark/10',
-            'dark:focus:bg-light/10 focus:bg-dark/10',
-            'transition-colors duration-100 ease-in-out',
-        )}
+        className='group relative'
     >
         <span
             aria-hidden='true'
@@ -38,14 +29,26 @@ export const Attach = ({ label = 'Anexar arquivo', ...rest }: Props) => (
         >
             {label}
         </span>
-        <IconPaperclip
+        <span
             aria-hidden='true'
-            size={18}
             className={clsx(
-                'dark:text-semilight text-semidark',
-                'group-active:scale-90',
-                'transition-all ease-in-out',
+                'block',
+                'w-fit p-1.5 rounded-full',
+                'flex items-center justify-center',
+                'dark:bg-light/5 bg-dark/5',
+                'dark:group-hover:bg-light/10 group-hover:bg-dark/10',
+                'dark:group-focus-visible:bg-light/20 group-focus-visible:bg-dark/20',
+                'group-focus-visible:scale-90 group-hover:scale-90 group-active:scale-75',
+                'transition-all duration-100 ease-in-out',
             )}
-        />
+        >
+            <IconPaperclip
+                size={18}
+                className={clsx(
+                    'dark:text-semilight text-semidark',
+                    'transition-colors duration-[333ms] ease-in-out',
+                )}
+            />
+        </span>
     </button>
 )
