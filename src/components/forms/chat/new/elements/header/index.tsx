@@ -5,8 +5,9 @@ import { clsx } from 'clsx';
 import { IconFileTextDown, IconFileTextUp } from '@tabler/icons-react';
 import { LowDetailNote } from '@/core';
 import { Notes } from '../dropdowns';
+import { PopoverProvider, PopoverDisclosure } from '@ariakit/react';
 import { useChat } from '@/data/hooks';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type Props = React.HTMLAttributes<HTMLSpanElement> & {
     expanded: boolean;
@@ -17,7 +18,6 @@ export const Header = ({ expanded, ...rest }: Props) => {
     const { addFromSuggestion, addId, notes, noteId } = useChat();
 
     const [attaching, setAttaching] = useState<boolean>(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
 
     const onClick = (note: LowDetailNote) => (_: React.MouseEvent<HTMLButtonElement>) => {
         if (noteId === note.id) return addId(null);
@@ -31,24 +31,6 @@ export const Header = ({ expanded, ...rest }: Props) => {
 
     useEffect(() => setAttaching(false), [expanded]);
 
-    useEffect(() => {
-        if (!attaching) return;
-        const handleOutsideClick = (event: PointerEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setAttaching(false);
-            }
-        }
-        const handleKeyDown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape') setAttaching(false);
-        }
-        document.addEventListener('pointerdown', handleOutsideClick);
-        document.addEventListener('keydown', handleKeyDown);
-        return () => {
-            document.removeEventListener('pointerdown', handleOutsideClick);
-            document.removeEventListener('keydown', handleKeyDown);
-        }
-    }, [attaching])
-
     return (
         <header
             {...rest}
@@ -56,16 +38,14 @@ export const Header = ({ expanded, ...rest }: Props) => {
                 'flex items-center gap-2',
             )}
         >
-            <div ref={dropdownRef} className='relative'>
-                <Button.Attach
-                    onClick={() => setAttaching(prev => !prev)}
-                />
-                <Notes
-                    attaching={attaching}
-                    fileId={noteId}
-                    addFromSuggestion={onSelectNote}
-                />
-            </div>
+            <PopoverProvider
+                open={attaching}
+                setOpen={setAttaching}
+                placement='top-start'
+            >
+                <PopoverDisclosure render={<Button.Attach />} />
+                <Notes fileId={noteId} addFromSuggestion={onSelectNote} />
+            </PopoverProvider>
             {notes && notes.map(note => (
                 <Button.File
                     key={note.id}

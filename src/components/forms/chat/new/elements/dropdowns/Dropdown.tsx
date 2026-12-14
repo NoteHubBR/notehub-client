@@ -1,21 +1,21 @@
-import clsx from 'clsx';
+import { clsx } from 'clsx';
+import { Popover } from '@ariakit/react';
 
-type Props = React.HTMLAttributes<HTMLElement> & {
-    isOpen: boolean;
-}
+type Props = React.HTMLAttributes<HTMLElement>;
 
-export const Dropdown = ({ isOpen, className, ...rest }: Props) => (
-    <div
+export const Dropdown = ({ className, ...rest }: Props) => (
+    <Popover
         {...rest}
-        inert={!isOpen}
+        gutter={36}
         className={clsx(
-            'absolute -left-2 bottom-[190%]',
+            'z-[998]',
             'p-2 rounded-xl',
             'border dark:border-light/10 border-dark/10',
             'flex flex-col gap-2',
             'dark:bg-darker bg-lighter',
-            'transition-all duration-[333ms] ease-in-out origin-center',
-            isOpen ? 'scale-x-100' : 'transition-none scale-x-0 ',
+            'opacity-0 translate-y-3',
+            'data-[enter]:opacity-100 data-[enter]:translate-y-0',
+            'transition-all duration-[333ms] ease-in-out',
             className
         )}
     />

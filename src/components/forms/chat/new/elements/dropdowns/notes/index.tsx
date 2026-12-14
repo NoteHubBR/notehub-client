@@ -5,12 +5,11 @@ import { useMemo, useState } from 'react';
 import { useNotes } from '@/data/hooks';
 
 type Props = {
-    attaching: boolean;
     fileId: Chat['noteId'];
     addFromSuggestion: (note: LowDetailNote) => void;
 }
 
-export const Notes = ({ attaching, fileId, addFromSuggestion }: Props) => {
+export const Notes = ({ fileId, addFromSuggestion }: Props) => {
 
     const { notes } = useNotes();
 
@@ -32,7 +31,7 @@ export const Notes = ({ attaching, fileId, addFromSuggestion }: Props) => {
     }
 
     return (
-        <Dropdown isOpen={attaching} className='w-[222px] h-[222px]'>
+        <Dropdown className='w-[222px] h-[222px]'>
             <Header showHidden={showHidden} setShowHidden={setShowHidden} />
             <Filter value={search} onChange={event => setSearch(event.target.value)} />
             <List>
