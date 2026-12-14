@@ -30,7 +30,6 @@ export const Link = ({ link, ...rest }: Props) => {
             'w-fit px-2 py-1 rounded-3xl rounded-tl-none',
             'dark:bg-light/5 bg-dark/5',
             'dark:hover:bg-light/10 hover:bg-dark/10',
-            '',
         )}>
             <NextLink
                 {...rest}
@@ -38,7 +37,7 @@ export const Link = ({ link, ...rest }: Props) => {
                 onClickCapture={scrollTo(target)}
                 className='flex items-center gap-1'
             >
-                <span>
+                <span aria-hidden='true'>
                     <IconArrowForward
                         size={18}
                         className='dark:text-semilight text-semidark'
