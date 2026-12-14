@@ -17,6 +17,7 @@ export const File = ({ icon: Icon, file, fileId, ...rest }: Props) => {
             type='button'
             aria-label={label}
             className={clsx(
+                'transform-gpu',
                 'group relative',
                 'min-w-0 max-w-fit p-1.5 rounded-xl',
                 'border',

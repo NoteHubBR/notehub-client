@@ -10,6 +10,7 @@ export const Header = ({ expanded, setExpanded, ...rest }: Props) => (
     <header
         {...rest}
         className={clsx(
+            'touch-none cursor-grab active:cursor-grabbing',
             'relative',
             expanded ? 'px-4 py-4' : 'px-4 py-4 inmd:px-0 inmd:py-0',
             'flex items-center justify-between gap-4',

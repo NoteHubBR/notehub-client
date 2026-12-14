@@ -1,8 +1,10 @@
 'use client';
 
+import { clsx } from 'clsx';
 import { Form } from '../forms';
 import { Header, Main, Separator, Widget } from './elements';
-import { useState } from 'react';
+import { useAnimationControls, useDragControls } from 'motion/react';
+import { useEffect, useRef, useState } from 'react';
 import { useUser } from '@/data/hooks';
 
 export const Chat = () => {
@@ -11,13 +13,44 @@ export const Chat = () => {
 
     const [expanded, setExpanded] = useState<boolean>(false);
 
+    const constraintsRef = useRef<HTMLDivElement>(null);
+    const dragControls = useDragControls();
+    const position = useAnimationControls();
+
+    useEffect(() => {
+        position.start({ x: 0, y: 0 });
+    }, [expanded, position])
+
     if (token && user && (user.dev || user.sponsor)) return (
-        <Widget expanded={expanded}>
-            <Header expanded={expanded} setExpanded={setExpanded} />
-            <Main expanded={expanded} />
-            <Separator expanded={expanded} />
-            <Form.Chat.New token={token} expanded={expanded} />
-        </Widget >
+        <div
+            ref={constraintsRef}
+            className={clsx(
+                'fixed z-[998] pointer-events-none',
+                expanded
+                    ? 'inset-4 inmd:inset-0'
+                    : 'inset-4 inmd:bottom-14',
+            )}
+        >
+            <Widget
+                expanded={expanded}
+                drag
+                dragControls={dragControls}
+                dragListener={false}
+                dragConstraints={constraintsRef}
+                dragElastic={0}
+                dragMomentum={false}
+                animate={position}
+            >
+                <Header
+                    expanded={expanded}
+                    setExpanded={setExpanded}
+                    onPointerDown={event => dragControls.start(event)}
+                />
+                <Main expanded={expanded} />
+                <Separator expanded={expanded} />
+                <Form.Chat.New token={token} expanded={expanded} />
+            </Widget>
+        </div>
     )
 
     return null;
