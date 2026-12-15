@@ -13,6 +13,7 @@ export const Link = ({ link, ...rest }: Props) => {
 
     const hrefMap: Record<ChatLinkProps['type'], string> = {
         HELP: '/help',
+        ROUTE: `${target}`,
         NOTE: `/${target}`,
     }
 
@@ -20,6 +21,7 @@ export const Link = ({ link, ...rest }: Props) => {
 
     const textMap: Record<ChatLinkProps['type'], string> = {
         HELP: `help/${target}`,
+        ROUTE: `${target === '/' ? 'home' : target.slice(1)}`,
         NOTE: `${target}`,
     }
 

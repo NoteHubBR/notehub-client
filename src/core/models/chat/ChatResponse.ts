@@ -1,5 +1,5 @@
 export type Link = {
-    type: 'HELP' | 'NOTE';
+    type: 'HELP' | 'ROUTE' | 'NOTE';
     target: string;
 }
 
