@@ -6,7 +6,7 @@ export enum Routes {
     SENT = '/sent',
     ACTIVATE = '/activate/:jwt',
     SPONSORSHIP = '/sponsorship',
-    SPONSORSHIP_SUCCESS = '/sponsorship/success',
+    SPONSORSHIP_SUCCESS = '/sponsorship/success?:session_id',
     SEARCH_DESKTOP = '/search',
     SEARCH_MOBILE = '/m/search',
     NOTIFICATIONS_MOBILE = '/m/notifications',
@@ -28,8 +28,8 @@ export enum Routes {
     SETTINGS_ACCOUNT_DELETE = '/settings/account/delete',
     SETTINGS_APPEARANCE = '/settings/appearance',
     SETTINGS_SPONSORSHIP = '/settings/sponsorship',
-    CHANGE_EMAIL = '/change/email',
-    CHANGE_PASSWORD = '/change/password',
+    CHANGE_EMAIL = '/change/email?:token',
+    CHANGE_PASSWORD = '/change/password?:token',
     NEW = '/new',
     HELP = '/help',
     CHANGELOG = '/changelog',
@@ -44,8 +44,8 @@ enum NotUserContextRoutes {
     RECOVER = '/recover',
     SENT = '/sent',
     ACTIVATE = '/activate/:jwt',
-    CHANGE_EMAIL = '/change/email',
-    CHANGE_PASSWORD = '/change/password',
+    CHANGE_EMAIL = '/change/email?:token',
+    CHANGE_PASSWORD = '/change/password?:token',
     HELP = '/help',
     CHANGELOG = '/changelog',
     TERMS = '/terms',
@@ -60,9 +60,9 @@ enum NotNavbarAndSidebarRoutes {
     SENT = '/sent',
     ACTIVATE = '/activate/:jwt',
     SPONSORSHIP = '/sponsorship',
-    SPONSORSHIP_SUCCESS = '/sponsorship/success',
-    CHANGE_EMAIL = '/change/email',
-    CHANGE_PASSWORD = '/change/password',
+    SPONSORSHIP_SUCCESS = '/sponsorship/success?:session_id',
+    CHANGE_EMAIL = '/change/email?:token',
+    CHANGE_PASSWORD = '/change/password?:token',
     HELP = '/help',
     CHANGELOG = '/changelog',
     TERMS = '/terms',
@@ -70,14 +70,26 @@ enum NotNavbarAndSidebarRoutes {
     COOKIES = '/cookies',
 }
 
+const getStaticRoute = (route: string): string => {
+    return route
+        .split('?')[0]
+        .split('/')
+        .filter(segment => segment && !segment.startsWith(':'))
+        .join('/')
+}
+
 export const shouldUseUserContext = (pathname: string): boolean => {
-    const getStaticRoute = (route: string) => { return route.split('/:')[0] }
     const ignoredRoutes = Object.values(NotUserContextRoutes).map(getStaticRoute)
-    return !ignoredRoutes.some(prefix => pathname.startsWith(prefix))
+    return !ignoredRoutes.some(prefix =>
+        pathname.replace(/^\/|\/$/g, '') === prefix ||
+        pathname.replace(/^\/|\/$/g, '').startsWith(`${prefix}/`)
+    )
 }
 
 export const shouldRenderNavbarAndSidebar = (pathname: string): boolean => {
-    const getStaticRoute = (route: string) => { return route.split('/:')[0] }
     const ignoredRoutes = Object.values(NotNavbarAndSidebarRoutes).map(getStaticRoute)
-    return !ignoredRoutes.some(prefix => pathname.startsWith(prefix))
+    return !ignoredRoutes.some(prefix =>
+        pathname.replace(/^\/|\/$/g, '') === prefix ||
+        pathname.replace(/^\/|\/$/g, '').startsWith(`${prefix}/`)
+    )
 }
