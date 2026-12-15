@@ -27,6 +27,12 @@ export const ERROR_REPLIES: Partial<Record<number, ErrorReply>> = {
         status: 'online',
         clearNoteId: true,
     },
+    422: {
+        content: 'Anexe uma nota para perguntar sobre.',
+        error: 'forbidden',
+        status: 'online',
+        restoreMessage: true,
+    },
     429: {
         content: 'Limite excedido, volte mais tarde.',
         error: 'busy',

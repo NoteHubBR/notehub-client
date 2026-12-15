@@ -79,6 +79,7 @@ export const Form = ({ token, expanded, ...rest }: Props) => {
                 <Input.Textarea
                     disabled={isDisabled}
                     expanded={expanded}
+                    noteId={noteId}
                     name='message'
                 />
                 <div className='w-full flex items-center justify-between'>

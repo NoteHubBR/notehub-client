@@ -5,10 +5,11 @@ import { useEffect, useRef } from 'react';
 
 type Props = React.ComponentProps<'textarea'> & {
     expanded: boolean;
+    noteId: string | null;
     name: keyof typeof createMessageFormSchema.shape;
 }
 
-export const Textarea = ({ expanded, name, onKeyDown, disabled, ...rest }: Props) => {
+export const Textarea = ({ expanded, noteId, name, onKeyDown, disabled, ...rest }: Props) => {
 
     const { register, formState: { isSubmitting } } = useFormContext<CreateMessageFormData>();
     const { ref, ...registration } = register(name);
@@ -28,7 +29,7 @@ export const Textarea = ({ expanded, name, onKeyDown, disabled, ...rest }: Props
 
     useEffect(() => {
         if (!disabled && textareaRef.current) textareaRef.current.focus();
-    }, [disabled, expanded])
+    }, [disabled, expanded, noteId])
 
     return (
         <label
