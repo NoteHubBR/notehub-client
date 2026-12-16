@@ -4,12 +4,14 @@ import { clsx } from 'clsx';
 import { Form } from '../forms';
 import { Header, Main, Separator, Widget } from './elements';
 import { useAnimationControls, useDragControls } from 'motion/react';
+import { useApi, useChat, useUser } from '@/data/hooks';
 import { useEffect, useRef, useState } from 'react';
-import { useUser } from '@/data/hooks';
 
 export const Chat = () => {
 
+    const { chatService: { createMessage } } = useApi();
     const { token, user } = useUser();
+    const chat = useChat();
 
     const [expanded, setExpanded] = useState<boolean>(false);
 
@@ -48,7 +50,12 @@ export const Chat = () => {
                 />
                 <Main expanded={expanded} />
                 <Separator expanded={expanded} />
-                <Form.Chat.New token={token} expanded={expanded} />
+                <Form.Chat.New
+                    createMessage={createMessage}
+                    token={token}
+                    chat={chat}
+                    expanded={expanded}
+                />
             </Widget>
         </div>
     )
