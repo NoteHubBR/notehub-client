@@ -5,6 +5,7 @@ import { FormProvider, useForm } from 'react-hook-form';
 import { Header, Input, Submit } from './elements';
 import { isSendBlocked, send } from '@/data/actions/chat';
 import { useChat } from '@/data/hooks';
+import { useEffect } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 
 type Props = React.FormHTMLAttributes<HTMLFormElement> & {
@@ -22,11 +23,16 @@ export const Form = ({ createMessage, token, chat, expanded, ...rest }: Props) =
 
     const {
         handleSubmit,
-        formState: { isSubmitting },
+        formState: { isSubmitting, isSubmitSuccessful },
         setValue,
         setError,
         resetField,
+        reset,
     } = createMessageForm;
+
+    useEffect(() => {
+        if (isSubmitSuccessful) reset(undefined, { keepValues: true })
+    }, [isSubmitSuccessful, reset])
 
     const onSubmit = async (data: CreateMessageFormData): Promise<void> => {
         resetField('message');
