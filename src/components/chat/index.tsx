@@ -53,6 +53,7 @@ export const Chat = () => {
                     token={token}
                     chat={chat}
                     expanded={expanded}
+                    setExpanded={setExpanded}
                 />
                 <Separator expanded={expanded} />
                 <Form.Chat.New

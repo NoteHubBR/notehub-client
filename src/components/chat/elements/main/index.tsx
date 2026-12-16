@@ -2,9 +2,9 @@ import { Advisor, List } from './elements';
 import { ChatService } from '@/services/chat';
 import { clsx } from 'clsx';
 import { isSendBlocked, send } from '@/data/actions/chat';
-import { Token } from '@/core';
+import { Link, scrollTo, Token } from '@/core';
 import { pickSuggestions } from './suggestions';
-import { useChat } from '@/data/hooks';
+import { useChat, useScreen } from '@/data/hooks';
 import React, { useEffect, useRef, useState } from 'react';
 
 type Props = React.HTMLAttributes<HTMLElement> & {
@@ -12,9 +12,10 @@ type Props = React.HTMLAttributes<HTMLElement> & {
     token: Token;
     chat: ReturnType<typeof useChat>;
     expanded: boolean;
+    setExpanded: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export const Main = ({ createMessage, token, chat, expanded, ...rest }: Props) => {
+export const Main = ({ createMessage, token, chat, expanded, setExpanded, ...rest }: Props) => {
 
     const { onMobile } = useScreen();
     const { history } = chat;
@@ -29,6 +30,11 @@ export const Main = ({ createMessage, token, chat, expanded, ...rest }: Props) =
             chat,
         }
         send(deps, e.currentTarget.value);
+    }
+
+    const onLink = (link: Link) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+        scrollTo(link.target)(e);
+        if (onMobile) setExpanded(false);
     }
 
     useEffect(() => {
@@ -57,7 +63,11 @@ export const Main = ({ createMessage, token, chat, expanded, ...rest }: Props) =
                     <React.Fragment key={idx}>
                         <List.Item.Message history={h} />
                         {h.links.map((l, idx) => (
-                            <List.Item.Link key={idx} link={l} />
+                            <List.Item.Link
+                                key={idx}
+                                onClick={onLink(l)}
+                                link={l}
+                            />
                         ))}
                         {h.pending && <List.Item.Loading />}
                     </React.Fragment>

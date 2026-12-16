@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 import { IconArrowForward } from '@tabler/icons-react';
-import { Link as ChatLinkProps, scrollTo } from '@/core';
+import { Link as ChatLinkProps } from '@/core';
 import NextLink, { LinkProps } from 'next/link';
 
 type Props = Omit<LinkProps, 'href'> & {
@@ -29,15 +29,14 @@ export const Link = ({ link, ...rest }: Props) => {
 
     return (
         <li className={clsx(
-            'w-fit px-2 py-1 rounded-3xl rounded-tl-none',
+            'w-fit rounded-3xl rounded-tl-none',
             'dark:bg-light/5 bg-dark/5',
             'dark:hover:bg-light/10 hover:bg-dark/10',
         )}>
             <NextLink
                 {...rest}
                 href={href}
-                onClickCapture={scrollTo(target)}
-                className='flex items-center gap-1'
+                className='px-2 py-1 flex items-center gap-1'
             >
                 <span aria-hidden='true'>
                     <IconArrowForward
