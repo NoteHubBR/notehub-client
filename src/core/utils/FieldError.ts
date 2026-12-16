@@ -1,6 +1,6 @@
 import { UseFormSetError } from "react-hook-form";
 
-export default interface FieldError {
+export interface FieldError {
     field: string;
     message: string;
 }

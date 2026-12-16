@@ -1,6 +1,5 @@
+import { FieldError, Page } from '@/core';
 import { keepPreviousData, useInfiniteQuery, useQuery } from '@tanstack/react-query';
-import { Page } from '@/core';
-import FieldError from '@/core/utils/FieldError';
 
 type QueryInput<T> = {
     keys: unknown[];
