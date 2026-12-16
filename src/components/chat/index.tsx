@@ -48,7 +48,12 @@ export const Chat = () => {
                     setExpanded={setExpanded}
                     onPointerDown={event => dragControls.start(event)}
                 />
-                <Main expanded={expanded} />
+                <Main
+                    createMessage={createMessage}
+                    token={token}
+                    chat={chat}
+                    expanded={expanded}
+                />
                 <Separator expanded={expanded} />
                 <Form.Chat.New
                     createMessage={createMessage}

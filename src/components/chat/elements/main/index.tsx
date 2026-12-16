@@ -1,17 +1,35 @@
 import { Advisor, List } from './elements';
+import { ChatService } from '@/services/chat';
 import { clsx } from 'clsx';
+import { isSendBlocked, send } from '@/data/actions/chat';
+import { Token } from '@/core';
+import { pickSuggestions } from './suggestions';
 import { useChat } from '@/data/hooks';
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 type Props = React.HTMLAttributes<HTMLElement> & {
+    createMessage: ChatService['createMessage'];
+    token: Token;
+    chat: ReturnType<typeof useChat>;
     expanded: boolean;
 }
 
-export const Main = ({ expanded, ...rest }: Props) => {
+export const Main = ({ createMessage, token, chat, expanded, ...rest }: Props) => {
 
-    const { history } = useChat();
+    const { onMobile } = useScreen();
+    const { history } = chat;
 
+    const [suggestions] = useState(() => pickSuggestions(2));
     const bottomRef = useRef<HTMLLIElement>(null);
+
+    const onSelect = (e: React.MouseEvent<HTMLButtonElement>) => {
+        const deps = {
+            token: token.access_token,
+            create: createMessage,
+            chat,
+        }
+        send(deps, e.currentTarget.value);
+    }
 
     useEffect(() => {
         if (!expanded || !bottomRef.current) return;
@@ -43,6 +61,15 @@ export const Main = ({ expanded, ...rest }: Props) => {
                         ))}
                         {h.pending && <List.Item.Loading />}
                     </React.Fragment>
+                ))}
+                {history.length <= 1 && suggestions.map(s => (
+                    <List.Item.Suggestion
+                        key={s}
+                        value={s}
+                        onClick={onSelect}
+                        disabled={isSendBlocked(chat)}
+                        suggestion={s}
+                    />
                 ))}
                 <List.Item
                     ref={bottomRef}
