@@ -24,7 +24,7 @@ export const Widget = ({ expanded, ...rest }: Props) => (
             'flex flex-col',
             'border dark:border-light/10 border-dark/10',
             'dark:bg-darker bg-lighter',
-            'transition-[width,height,border-radius] duration-[333ms] ease-in-out',
+            'transition-[width,height,border-radius,background-color] duration-[333ms] ease-in-out',
             'inmd:transition-none inmd:duration-0',
         )}
     />

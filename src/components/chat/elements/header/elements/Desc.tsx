@@ -9,7 +9,7 @@ export const Desc = ({ expanded, ...rest }: Props) => (
         {...rest}
         className={clsx(
             expanded ? 'inmd:block' : 'inmd:hidden',
-            'flex-1 flex flex-col',
+            'whitespace-nowrap flex-1 flex flex-col',
             'transition-colors duration-[333ms] ease-in-out',
         )}
     >
