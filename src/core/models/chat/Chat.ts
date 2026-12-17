@@ -14,6 +14,7 @@ export type History = Context & {
 
 export type Chat = {
     status: 'online' | 'busy' | 'offline' | null;
+    retryAt: number | null;
     notes: LowDetailNote[] | null;
     noteId: LowDetailNote['id'] | null;
     history: History[];

@@ -50,6 +50,7 @@ export const Form = ({ createMessage, token, chat, expanded, ...rest }: Props) =
     }
 
     const isDisabled = isSubmitting || isSendBlocked(chat);
+    const isStatusBlocked = chat.status === 'busy' || chat.status === 'offline';
 
     return (
         <FormProvider {...createMessageForm}>
@@ -71,7 +72,9 @@ export const Form = ({ createMessage, token, chat, expanded, ...rest }: Props) =
                     name='message'
                 />
                 <div className='w-full flex items-center justify-between'>
-                    <Input.Counter name='message' />
+                    {isStatusBlocked
+                        ? <Input.Countdown status={chat.status} retryAt={chat.retryAt} />
+                        : <Input.Counter name='message' />}
                     <Input.Error name='message' />
                     <Submit disabled={isDisabled} />
                 </div>

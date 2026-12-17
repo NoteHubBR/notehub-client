@@ -1,5 +1,7 @@
 export * from './useApi';
 export * from './useChat';
+export * from './useChatCountdown';
+export * from './useChatHealth';
 export * from './useCrypto';
 export * from './useDebounce';
 export * from './useDrafts';

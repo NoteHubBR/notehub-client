@@ -9,11 +9,13 @@ type AssistantOptions = {
 }
 
 type Props = {
+    retryAt: Chat['retryAt'];
     status: Chat['status'];
     notes: Chat['notes'];
     noteId: Chat['noteId'];
     history: Chat['history'];
     context: Chat['context'];
+    addRetryAt: (retryAt: Chat['retryAt']) => void;
     addStatus: (status: Chat['status']) => void;
     addFromNote: (note: LowDetailNote) => void;
     addFromSuggestion: (note: LowDetailNote) => void;
@@ -29,6 +31,7 @@ export const UserChatContext = createContext<Props>({} as Props);
 
 export const UserChatProvider = ({ children }: { children: React.ReactNode }) => {
 
+    const [retryAt, setRetryAt] = useState<Chat['retryAt']>(null);
     const [status, setStatus,] = useState<Chat['status']>(null);
     const [notes, setNotes] = useState<Chat['notes']>(null);
     const [noteId, setNoteId] = useState<Chat['noteId']>(null);
@@ -45,7 +48,9 @@ export const UserChatProvider = ({ children }: { children: React.ReactNode }) =>
         noteIdRef.current = noteId;
     }, [noteId])
 
-    const addStatus = (status: Chat['status']) => setStatus(status);
+    const addRetryAt = useCallback((value: Chat['retryAt']): void => setRetryAt(value), []);
+
+    const addStatus = useCallback((status: Chat['status']): void => setStatus(status), [])
 
     const addFromNote = useCallback((note: LowDetailNote): void => {
         setNotes((prev) => {
@@ -107,11 +112,13 @@ export const UserChatProvider = ({ children }: { children: React.ReactNode }) =>
 
     return (
         <UserChatContext.Provider value={{
+            retryAt,
             status,
             notes,
             noteId,
             history,
             context,
+            addRetryAt,
             addStatus,
             addFromNote,
             addFromSuggestion,

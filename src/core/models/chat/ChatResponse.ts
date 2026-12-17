@@ -3,6 +3,11 @@ export type Link = {
     target: string;
 }
 
+export type ChatHealth = {
+    status: 'online' | 'busy';
+    retryAfterSeconds: number;
+}
+
 export type ChatResponse = {
     message: string;
     links: Link[];
