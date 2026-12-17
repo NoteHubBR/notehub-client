@@ -52,9 +52,7 @@ export const Textarea = ({ expanded, noteId, name, onKeyDown, disabled, ...rest 
                 placeholder={disabled ? '' : 'Sua pergunta...'}
                 onKeyDown={handleKeyDown}
                 maxLength={max}
-                spellCheck={false}
                 autoComplete='off'
-                autoCorrect='off'
                 autoCapitalize='off'
                 className={clsx(
                     'resize-none outline-none [field-sizing:content]',
