@@ -1,48 +1,44 @@
+import { Card } from './card';
+import { scrollTo } from '@/core';
 import { useUser } from '@/data/hooks';
-import { BgImg, Claim, Close, Desc, Title } from './elements';
-import { clsx } from 'clsx';
 
-interface SponsorshipProps extends React.HTMLAttributes<HTMLElement> {
-    isSponsorshipInviteAllowed?: boolean;
-    skipClose?: boolean;
+interface SponsorshipProps {
+    isSponsorshipInviteAllowed: boolean;
 }
 
-export const Sponsorship = ({ isSponsorshipInviteAllowed, skipClose, className, ...rest }: SponsorshipProps) => {
+export const Sponsorship = ({ isSponsorshipInviteAllowed }: SponsorshipProps) => {
 
     const { user } = useUser();
 
-    if (user && (user.dev || user.sponsor)) return <></>;
+    if (user && (user.dev || user.sponsor)) return null;
 
     if (isSponsorshipInviteAllowed) return (
-        <section
+        <Card
             aria-labelledby='sponsorshipTitle'
             aria-describedby='sponsorshipDesc'
-            className={clsx(
-                'select-none',
-                'px-6 py-3 rounded-xl',
-                'inlg:col-span-2 inlg:row-start-2',
-                'flex flex-col gap-3',
-                'dark:bg-gradient-to-r dark:from-darker dark:via-primary dark:to-secondary',
-                'bg-gradient-to-r from-semidark via-primary to-secondary',
-                'shine',
-                className
-            )}
-            {...rest}
         >
-            <BgImg />
-            <Close hidden={skipClose} />
+            <Card.BgImg />
+            <Card.Close />
             <header className='flex flex-col gap-3'>
-                <Title id='sponsorshipTitle'>
+                <Card.Text.Title id='sponsorshipTitle'>
                     Torne-se um patrocinador
-                </Title>
-                <Desc id='sponsorshipDesc'>
+                </Card.Text.Title>
+                <Card.Text.Desc id='sponsorshipDesc'>
                     Apoie o projeto e receba benefícios exclusivos vitalícios!
-                </Desc>
+                </Card.Text.Desc>
             </header>
-            <footer>
-                <Claim href='/sponsorship' />
-            </footer>
-        </section>
+            <div className='flex items-center gap-1'>
+                <Card.Claim
+                    aria-label='Resgatar benefícios de patrocinador'
+                    href='/sponsorship'
+                />
+                <Card.Agent
+                    aria-label='Saiba mais sobre a Gent IA na ajuda'
+                    href='/help'
+                    onClick={scrollTo('gentia')}
+                />
+            </div>
+        </Card>
     )
 
 }

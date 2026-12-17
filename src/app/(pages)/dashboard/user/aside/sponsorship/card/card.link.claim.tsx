@@ -4,6 +4,7 @@ import Link, { LinkProps } from "next/link";
 
 export const Claim = (props: LinkProps) => (
     <Link
+        {...props}
         className={clsx(
             'w-fit px-4 py-2 rounded-full ',
             'flex items-center gap-2',
@@ -12,7 +13,6 @@ export const Claim = (props: LinkProps) => (
             'hover:drop-shadow-primary',
             'focus-visible:drop-shadow-primary',
         )}
-        {...props}
     >
         <span><IconGiftFilled aria-hidden='true' size={22} className='fill-primary' /></span>
         <span className='font-playwrite font-semibold text-sm text-primary'>Resgatar</span>

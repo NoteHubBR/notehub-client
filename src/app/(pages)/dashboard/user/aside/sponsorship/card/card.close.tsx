@@ -8,6 +8,7 @@ export const Close = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => {
 
     return (
         <button
+            {...props}
             type='button'
             aria-label='Fechar convite'
             onClick={() => setPref({ isSponsorshipInviteAllowed: false })}
@@ -20,7 +21,6 @@ export const Close = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => {
                 'hover:bg-darker/50',
                 'focus-visible:bg-darker/50'
             )}
-            {...props}
         >
             <span
                 className={clsx(
