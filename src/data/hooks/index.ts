@@ -9,6 +9,7 @@ export * from './useFlames';
 export * from './useFollowing';
 export * from './useFullscreen';
 export * from './useHistory';
+export * from './useHotkeys';
 export * from './useIdentities';
 export * from './useLoading';
 export * from './useNotes';

@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 import { Form } from '../forms';
 import { Header, Main, Separator, Widget } from './elements';
 import { useAnimationControls, useDragControls } from 'motion/react';
-import { useApi, useChat, useChatHealth, useUser } from '@/data/hooks';
+import { useApi, useChat, useChatHealth, useHotkeys, useUser } from '@/data/hooks';
 import { useEffect, useRef, useState } from 'react';
 
 export const Chat = () => {
@@ -14,7 +14,12 @@ export const Chat = () => {
     const chat = useChat();
 
     const eligible = !!(token && user && (user.dev || user.sponsor));
+
     useChatHealth(token ? token.access_token : null, eligible);
+    useHotkeys([{
+        combo: 'shift+g',
+        handler: () => setExpanded(prev => !prev)
+    }], { enabled: eligible })
 
     const [expanded, setExpanded] = useState<boolean>(false);
 
