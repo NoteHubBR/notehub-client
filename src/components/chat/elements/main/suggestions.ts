@@ -1,12 +1,15 @@
 const SUGGESTIONS: string[] = [
-    'O que você é?',
-    'Por quê da corva?',
-    'Quem é você e como pode me ajudar?',
-    'Como é a privacidade das minhas notas?',
-    'Como é a criptografia?',
-    'Você sabe sobre notas ocultas?',
-    'Onde troco a cor do app?',
-    'Quero que explique uma nota.',
+    'Quem é você, Gent?',
+    'Por que uma corva?',
+    'O que você sabe fazer?',
+    'Como você encontra notas?',
+    'Consegue me ajudar a descobrir uma nota?',
+    'Me explica uma nota que estou lendo.',
+    'Como funciona a privacidade por aqui?',
+    'Minhas notas são criptografadas?',
+    'Você consegue ler minhas notas ocultas?',
+    'Como faço pra personalizar o app?',
+    'Quais são os atalhos disponíveis?',
 ]
 
 export const pickSuggestions = (amount: number): string[] => {

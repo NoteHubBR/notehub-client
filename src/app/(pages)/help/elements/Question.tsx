@@ -38,7 +38,7 @@ export const Question = ({ currentId, setCurrentId, hash, new: isNew, children, 
             <h2 className="text-lg flex items-center gap-1">
                 {children}
                 {isNew && (
-                    <span className='text-xs dark:text-secondary text-primary font-semibold'>
+                    <span className='select-none pointer-events-none text-xs dark:text-secondary text-primary font-semibold'>
                         {'(novo)'}
                     </span>
                 )}

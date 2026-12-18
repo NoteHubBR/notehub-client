@@ -1,4 +1,5 @@
 export const scrollTo = (id: string): React.MouseEventHandler<HTMLAnchorElement> => (): void => {
+    window.dispatchEvent(new CustomEvent('scrollTo', { detail: id }));
     return sessionStorage.setItem('scrollTo', id);
 }
 
