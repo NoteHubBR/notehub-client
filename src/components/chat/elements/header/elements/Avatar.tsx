@@ -1,24 +1,23 @@
+import { Icon } from '@/components/icons';
 import { Status } from './Status';
-import Image from 'next/image';
 
 type Props = React.HTMLAttributes<HTMLElement> & {
     expanded: boolean;
 }
 
 export const Avatar = ({ expanded, ...rest }: Props) => (
-    <figure
+    <div
         {...rest}
+        aria-hidden='true'
         className='select-none relative flex-none'
     >
-        <Image
-            alt='Gent IA'
-            width={40}
-            height={40}
-            src='/imgs/gentia.webp'
-            className='rounded-full'
+        <Icon.Gentia
+            size={40}
+            beakColor='#666'
+            className='rounded-full text-darker bg-semilight'
         />
         <Status
             expanded={expanded}
         />
-    </figure>
+    </div>
 )

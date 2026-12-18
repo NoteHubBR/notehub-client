@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import Image from 'next/image';
+import { Icon } from '@/components/icons';
 import Link, { LinkProps } from "next/link";
 
 export const Agent = (props: LinkProps) => (
@@ -15,16 +15,15 @@ export const Agent = (props: LinkProps) => (
             'focus-visible:drop-shadow-primary',
         )}
     >
-        <span className='select-none overflow-clip rounded-full'>
-            <Image
-                alt=''
-                width={22}
-                height={22}
-                src='/imgs/gentia.webp'
+        <span className='select-none overflow-clip rounded-full bg-light'>
+            <Icon.Gentia
+                size={22}
+                beakColor='#666'
+                className='text-dark'
             />
         </span>
         <span
-            className='font-playwrite font-medium text-sm text-light'
+            className='font-playwrite font-semibold text-sm text-light'
         >
             Gent IA
         </span>

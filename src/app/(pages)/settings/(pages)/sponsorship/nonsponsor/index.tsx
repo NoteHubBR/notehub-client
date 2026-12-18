@@ -9,7 +9,7 @@ export const NonsponsorCard = () => (
         <Card.BgImage />
         <div className='flex items-center justify-between gap-6'>
             <div className='flex-none w-1/3 flex items-center justify-center'>
-                <Card.Image />
+                <Card.Icon />
             </div>
             <div className='w-2/3 min-h-0 flex flex-col justify-between gap-3'>
                 <Card.Text.Title id='sponsorshipTitle'>

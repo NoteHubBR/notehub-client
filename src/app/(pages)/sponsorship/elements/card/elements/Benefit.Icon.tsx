@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
-import NextImage from 'next/image';
+import { Icon as Icons } from '@/components/icons';
 
-export const Image = ({ children, ...rest }: React.LiHTMLAttributes<HTMLLIElement>) => (
+export const Icon = ({ children, ...rest }: React.LiHTMLAttributes<HTMLLIElement>) => (
     <li
         {...rest}
         className='w-fit flex items-center gap-2'
@@ -16,11 +16,10 @@ export const Image = ({ children, ...rest }: React.LiHTMLAttributes<HTMLLIElemen
             )}
         >
             <div className='select-none overflow-clip rounded-full'>
-                <NextImage
-                    alt=''
-                    src='/imgs/gentia.webp'
-                    width={22}
-                    height={22}
+                <Icons.Gentia
+                    size={22}
+                    beakColor='#333'
+                    className='text-dark bg-light'
                 />
             </div>
         </div>
