@@ -42,7 +42,7 @@ export const Main = ({ createMessage, token, chat, expanded, setExpanded, ...res
         const element = bottomRef.current.parentElement;
         if (element) element.scrollTo({
             top: element.scrollHeight,
-            behavior: 'smooth',
+            behavior: history.at(-1)?.pending ? 'auto' : 'smooth',
         })
     }, [history, expanded])
 
@@ -61,7 +61,9 @@ export const Main = ({ createMessage, token, chat, expanded, setExpanded, ...res
             <List>
                 {history.map((h, idx) => (
                     <React.Fragment key={idx}>
-                        <List.Item.Message history={h} />
+                        <List.Item.Message
+                            history={h}
+                        />
                         {h.links.map((l, idx) => (
                             <List.Item.Link
                                 key={idx}

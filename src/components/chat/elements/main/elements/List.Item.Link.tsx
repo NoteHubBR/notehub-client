@@ -1,4 +1,5 @@
 import { clsx } from 'clsx';
+import { ENTER } from '../bubble';
 import { IconArrowForward } from '@tabler/icons-react';
 import { Link as ChatLinkProps } from '@/core';
 import NextLink, { LinkProps } from 'next/link';
@@ -29,7 +30,8 @@ export const Link = ({ link, ...rest }: Props) => {
 
     return (
         <li className={clsx(
-            'w-fit rounded-3xl rounded-tl-none',
+            ENTER,
+            'w-fit rounded-3xl rounded-tl-md origin-top-left',
             'dark:bg-light/5 bg-dark/5',
             'dark:hover:bg-light/10 hover:bg-dark/10',
         )}>

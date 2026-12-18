@@ -1,12 +1,8 @@
+import { bubble } from '../bubble';
 import { clsx } from 'clsx';
 import { History } from '@/core';
 
 type Tone = { bubble: string[]; text: string };
-
-const LAYOUT: Record<History['role'], string> = {
-    USER: 'self-end rounded-br-none',
-    ASSISTANT: 'self-start rounded-bl-none',
-}
 
 const GRADIENT_TONE: Tone = {
     bubble: [
@@ -19,7 +15,10 @@ const GRADIENT_TONE: Tone = {
 }
 
 const USER_TONE: Tone = {
-    bubble: ['dark:bg-light/5 bg-dark/5'],
+    bubble: [
+        'dark:bg-light/5 bg-dark/5',
+        'ring-1 ring-inset dark:ring-light/10 ring-dark/10',
+    ],
     text: 'dark:text-light text-dark',
 }
 
@@ -48,17 +47,19 @@ const getTone = ({ role, error }: History): Tone => role === 'USER' ? USER_TONE 
 
 type Props = React.LiHTMLAttributes<HTMLLIElement> & {
     history: History;
+    tail?: boolean;
 }
 
-export const Message = ({ history, ...rest }: Props) => {
+export const Message = ({ history, tail = true, ...rest }: Props) => {
     const tone = getTone(history);
     return (
         <li
             {...rest}
             className={clsx(
-                'w-fit first:mt-16 p-3 rounded-3xl',
-                'transition-all duration-[333ms] ease-in-out',
-                LAYOUT[history.role],
+                bubble(history.role === 'USER' ? 'user' : 'agent', tail),
+                'first:mt-16 p-3',
+                'break-words whitespace-pre-wrap',
+                'transition-[color,background-color,border-color,border-radius] duration-[333ms] ease-in-out',
                 tone.bubble,
             )}
         >
