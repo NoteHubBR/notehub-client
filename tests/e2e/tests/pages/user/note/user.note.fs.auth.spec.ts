@@ -27,10 +27,10 @@ test.describe('Note page - fullscreen', () => {
         await expect(notePage.fullscreenButton).toBeVisible();
     })
 
-    test('should toggle fullscreen with the Alt+Z shortcut', async () => {
-        await notePage.page.keyboard.press('Alt+z');
+    test('should toggle fullscreen with the Shift+F shortcut', async () => {
+        await notePage.page.keyboard.press('Shift+F');
         await notePage.expectFullscreen(true);
-        await notePage.page.keyboard.press('Alt+z');
+        await notePage.page.keyboard.press('Shift+F');
         await notePage.expectFullscreen(false);
     })
 
