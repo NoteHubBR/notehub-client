@@ -32,7 +32,7 @@ export const Header = ({ expanded, ...rest }: Props) => {
     useEffect(() => setAttaching(false), [expanded]);
 
     return (
-        <header
+        <div
             {...rest}
             className={clsx(
                 'flex items-center gap-2',
@@ -55,7 +55,7 @@ export const Header = ({ expanded, ...rest }: Props) => {
                     fileId={noteId}
                 />
             ))}
-        </header>
+        </div>
     )
 
 }

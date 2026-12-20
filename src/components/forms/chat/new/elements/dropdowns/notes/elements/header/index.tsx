@@ -1,12 +1,12 @@
 import { Desc, Line, Toggler } from './elements';
 
-type Props = React.HTMLAttributes<HTMLElement> & {
+type Props = React.HTMLAttributes<HTMLDivElement> & {
     showHidden: boolean;
     setShowHidden: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const Header = ({ showHidden, setShowHidden, ...rest }: Props) => (
-    <header
+    <div
         {...rest}
         className='p-1 flex items-center gap-2'
     >
@@ -16,5 +16,5 @@ export const Header = ({ showHidden, setShowHidden, ...rest }: Props) => (
             showHidden={showHidden}
             onClick={() => setShowHidden(prev => !prev)}
         />
-    </header>
+    </div>
 )

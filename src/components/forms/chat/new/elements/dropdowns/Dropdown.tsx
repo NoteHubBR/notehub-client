@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { Popover } from '@ariakit/react';
 
-type Props = React.HTMLAttributes<HTMLElement>;
+type Props = React.HTMLAttributes<HTMLDivElement>;
 
 export const Dropdown = ({ className, ...rest }: Props) => (
     <Popover

@@ -1,7 +1,7 @@
 import { clsx } from 'clsx';
 import { useChat } from '@/data/hooks';
 
-type Props = React.HTMLAttributes<HTMLElement> & {
+type Props = React.HTMLAttributes<HTMLDivElement> & {
     expanded: boolean;
 }
 

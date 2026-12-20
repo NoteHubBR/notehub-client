@@ -11,31 +11,31 @@ export const useChatHealth = (accessToken: string | null, enabled: boolean) => {
 
     useEffect(() => {
         if (!enabled || !accessToken || isOnline) return;
-        let cancelled = false;
-        let timer: ReturnType<typeof setTimeout>;
-        const run = async () => {
+        let isCancelled = false;
+        let retryTimer: ReturnType<typeof setTimeout>;
+        const checkHealth = async () => {
             let delay = 20_000;
             try {
-                const res = await health(accessToken);
-                if (cancelled) return;
-                addStatus(res.status);
-                if (res.status === 'online') {
+                const healthStatus = await health(accessToken);
+                if (isCancelled) return;
+                addStatus(healthStatus.status);
+                if (healthStatus.status === 'online') {
                     addRetryAt(null);
                     return;
                 }
-                addRetryAt(Date.now() + res.retryAfterSeconds * 1000);
-                delay = Math.max(res.retryAfterSeconds, 5) * 1000;
+                addRetryAt(Date.now() + healthStatus.retryAfterSeconds * 1000);
+                delay = Math.max(healthStatus.retryAfterSeconds, 5) * 1000;
             } catch {
-                if (cancelled) return;
+                if (isCancelled) return;
                 addStatus('offline');
                 addRetryAt(null);
             }
-            timer = setTimeout(run, delay);
+            retryTimer = setTimeout(checkHealth, delay);
         }
-        run();
+        checkHealth();
         return () => {
-            cancelled = true;
-            clearTimeout(timer);
+            isCancelled = true;
+            clearTimeout(retryTimer);
         }
     }, [enabled, accessToken, addRetryAt, addStatus, isOnline])
 

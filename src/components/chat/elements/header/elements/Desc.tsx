@@ -1,6 +1,6 @@
 import { clsx } from 'clsx';
 
-type Props = React.HTMLAttributes<HTMLElement> & {
+type Props = React.HTMLAttributes<HTMLDivElement> & {
     expanded: boolean;
 }
 

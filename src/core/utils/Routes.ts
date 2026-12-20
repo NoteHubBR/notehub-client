@@ -70,7 +70,7 @@ enum NotNavbarAndSidebarRoutes {
     COOKIES = '/cookies',
 }
 
-const getStaticRoute = (route: string): string => {
+const getStaticRoutePrefix = (route: string): string => {
     return route
         .split('?')[0]
         .split('/')
@@ -79,7 +79,7 @@ const getStaticRoute = (route: string): string => {
 }
 
 export const shouldUseUserContext = (pathname: string): boolean => {
-    const ignoredRoutes = Object.values(NotUserContextRoutes).map(getStaticRoute)
+    const ignoredRoutes = Object.values(NotUserContextRoutes).map(getStaticRoutePrefix)
     return !ignoredRoutes.some(prefix =>
         pathname.replace(/^\/|\/$/g, '') === prefix ||
         pathname.replace(/^\/|\/$/g, '').startsWith(`${prefix}/`)
@@ -87,7 +87,7 @@ export const shouldUseUserContext = (pathname: string): boolean => {
 }
 
 export const shouldRenderNavbarAndSidebar = (pathname: string): boolean => {
-    const ignoredRoutes = Object.values(NotNavbarAndSidebarRoutes).map(getStaticRoute)
+    const ignoredRoutes = Object.values(NotNavbarAndSidebarRoutes).map(getStaticRoutePrefix)
     return !ignoredRoutes.some(prefix =>
         pathname.replace(/^\/|\/$/g, '') === prefix ||
         pathname.replace(/^\/|\/$/g, '').startsWith(`${prefix}/`)

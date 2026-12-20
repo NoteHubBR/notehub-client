@@ -1,4 +1,4 @@
 export { Header } from './header';
-export { Main } from './main';
+export { Conversation } from './conversation';
 export { Separator } from './Separator';
 export { Widget } from './Widget';

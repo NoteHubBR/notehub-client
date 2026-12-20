@@ -1,7 +1,7 @@
 import { Icon } from '@/components/icons';
 import { Status } from './Status';
 
-type Props = React.HTMLAttributes<HTMLElement> & {
+type Props = React.HTMLAttributes<HTMLDivElement> & {
     expanded: boolean;
 }
 

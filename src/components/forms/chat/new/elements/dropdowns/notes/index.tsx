@@ -18,11 +18,11 @@ export const Notes = ({ fileId, addFromSuggestion }: Props) => {
 
     const availableNotes = useMemo(() => {
         if (!notes) return [];
-        const query = search.trim().toLowerCase();
+        const normalizedSearch = search.trim().toLowerCase();
         return notes.filter(note => {
             if (note.encrypted) return false;
             if (!showHidden && note.hidden) return false;
-            return note.name.toLowerCase().includes(query);
+            return note.name.toLowerCase().includes(normalizedSearch);
         })
     }, [notes, showHidden, search])
 

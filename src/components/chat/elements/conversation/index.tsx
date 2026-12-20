@@ -7,7 +7,7 @@ import { pickSuggestions } from './suggestions';
 import { useChat, useScreen } from '@/data/hooks';
 import React, { useEffect, useRef, useState } from 'react';
 
-type Props = React.HTMLAttributes<HTMLElement> & {
+type Props = React.HTMLAttributes<HTMLDivElement> & {
     createMessage: ChatService['createMessage'];
     token: Token;
     chat: ReturnType<typeof useChat>;
@@ -15,7 +15,7 @@ type Props = React.HTMLAttributes<HTMLElement> & {
     setExpanded: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
-export const Main = ({ createMessage, token, chat, expanded, setExpanded, ...rest }: Props) => {
+export const Conversation = ({ createMessage, token, chat, expanded, setExpanded, ...rest }: Props) => {
 
     const { onMobile } = useScreen();
     const { history } = chat;
@@ -47,9 +47,10 @@ export const Main = ({ createMessage, token, chat, expanded, setExpanded, ...res
     }, [history, expanded])
 
     return (
-        <main
+        <div
             {...rest}
             inert={!expanded}
+            role='log'
             className={clsx(
                 expanded ? 'flex' : 'hidden',
                 'relative',
@@ -59,28 +60,28 @@ export const Main = ({ createMessage, token, chat, expanded, setExpanded, ...res
         >
             <Advisor>Conversa não salva. Recarregá-la apagará todo o conteúdo.</Advisor>
             <List>
-                {history.map((h, idx) => (
-                    <React.Fragment key={idx}>
+                {history.map((entry, historyIndex) => (
+                    <React.Fragment key={historyIndex}>
                         <List.Item.Message
-                            history={h}
+                            history={entry}
                         />
-                        {h.links.map((l, idx) => (
+                        {entry.links.map((link, linkIndex) => (
                             <List.Item.Link
-                                key={idx}
-                                onClick={onLink(l)}
-                                link={l}
+                                key={linkIndex}
+                                onClick={onLink(link)}
+                                link={link}
                             />
                         ))}
-                        {h.pending && <List.Item.Loading />}
+                        {entry.pending && <List.Item.Loading />}
                     </React.Fragment>
                 ))}
-                {history.length <= 1 && suggestions.map(s => (
+                {history.length <= 1 && suggestions.map(suggestion => (
                     <List.Item.Suggestion
-                        key={s}
-                        value={s}
+                        key={suggestion}
+                        value={suggestion}
                         onClick={onSelect}
                         disabled={isSendBlocked(chat)}
-                        suggestion={s}
+                        suggestion={suggestion}
                     />
                 ))}
                 <List.Item
@@ -89,7 +90,7 @@ export const Main = ({ createMessage, token, chat, expanded, setExpanded, ...res
                     className="list-none"
                 />
             </List>
-        </main>
+        </div>
     )
 
 }

@@ -15,7 +15,7 @@ type Callbacks = {
 }
 
 export const isSendBlocked = ({ status, history }: Dependencies['chat']): boolean => {
-    return status === 'busy' || status === 'offline' || history.some(h => h.pending);
+    return status === 'busy' || status === 'offline' || history.some(entry => entry.pending);
 }
 
 export const send = async (deps: Dependencies, msg: string, calls: Callbacks = {}): Promise<void> => {
@@ -37,11 +37,11 @@ export const send = async (deps: Dependencies, msg: string, calls: Callbacks = {
     } catch (error) {
         const { response, data } = error as ApiError;
         if (response.status === 400 && Array.isArray(data) && onFieldErrors) return onFieldErrors(data);
-        const reply = ERROR_REPLIES[response?.status] ?? FALLBACK_REPLY;
-        if (reply.status) chat.addStatus(reply.status);
-        if (reply.clearNoteId) chat.addId(null);
-        if (reply.restoreMessage && onRestore) onRestore();
-        chat.addAssistantMessage(reply.content, { links: [], error: reply.error });
+        const errorReply = ERROR_REPLIES[response?.status] ?? FALLBACK_REPLY;
+        if (errorReply.status) chat.addStatus(errorReply.status);
+        if (errorReply.clearNoteId) chat.addId(null);
+        if (errorReply.restoreMessage && onRestore) onRestore();
+        chat.addAssistantMessage(errorReply.content, { links: [], error: errorReply.error });
     } finally {
         chat.updatePendingStatus();
     }

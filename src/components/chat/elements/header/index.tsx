@@ -1,13 +1,13 @@
 import { Avatar, Button, Desc } from './elements';
 import { clsx } from 'clsx';
 
-type Props = React.HTMLAttributes<HTMLElement> & {
+type Props = React.HTMLAttributes<HTMLDivElement> & {
     expanded: boolean;
     setExpanded: React.Dispatch<React.SetStateAction<boolean>>;
 }
 
 export const Header = ({ expanded, setExpanded, ...rest }: Props) => (
-    <header
+    <div
         {...rest}
         className={clsx(
             'touch-none cursor-grab active:cursor-grabbing inmd:cursor-default',
@@ -24,5 +24,5 @@ export const Header = ({ expanded, setExpanded, ...rest }: Props) => (
             onClick={() => setExpanded(prev => !prev)}
             expanded={expanded}
         />
-    </header>
+    </div>
 )

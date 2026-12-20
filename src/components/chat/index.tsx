@@ -1,8 +1,8 @@
 'use client';
 
 import { clsx } from 'clsx';
+import { Conversation, Header, Separator, Widget } from './elements';
 import { Form } from '../forms';
-import { Header, Main, Separator, Widget } from './elements';
 import { useAnimationControls, useDragControls } from 'motion/react';
 import { useApi, useChat, useChatHealth, useHotkeys, useUser } from '@/data/hooks';
 import { useEffect, useRef, useState } from 'react';
@@ -56,7 +56,7 @@ export const Chat = () => {
                     setExpanded={setExpanded}
                     onPointerDown={event => dragControls.start(event)}
                 />
-                <Main
+                <Conversation
                     createMessage={createMessage}
                     token={token}
                     chat={chat}
