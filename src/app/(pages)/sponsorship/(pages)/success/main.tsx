@@ -2,7 +2,7 @@ import { Card, Countdown, Detail, Details, GoHome, Icon, Navigator, Paragraph, S
 import { IconCash, IconCheck } from "@tabler/icons-react";
 import { SVG } from "@/components/svgs";
 import { Token } from "@/core";
-import { useApi, usePref } from "@/data/hooks";
+import { useApi, usePref, useUser } from "@/data/hooks";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -18,6 +18,7 @@ export const Main = ({ token, param, ...rest }: MainProps) => {
         withProgress
     } = useApi();
 
+    const { updateUser } = useUser();
     const { pref: { useDarkTheme } } = usePref();
 
     const router = useRouter();
@@ -53,6 +54,7 @@ export const Main = ({ token, param, ...rest }: MainProps) => {
         try {
             const res = await withProgress(() => verifyPaymentStatus(token, param));
             if (res.status === 'complete' && res.paymentStatus === 'paid') {
+                updateUser({ sponsor: true });
                 setAmountTotalFormatted(res.locale, res.currency, res.amountTotal);
                 return setStatusWithDealy('success');
             }

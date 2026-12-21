@@ -1,5 +1,5 @@
 import { ApiClient } from '@/api';
-import { DonationFormData } from "@/core";
+import { DonationFormData, RedeemFormData } from "@/core";
 import { UUID } from 'crypto';
 import { WithRetry } from '../token';
 
@@ -22,6 +22,11 @@ type PurchaseStatusReturn = {
 
 export const createSponsorshipService = (api: ApiClient, withRetry: WithRetry) => {
 
+    const redeemSponsorship = async (token: string, data: RedeemFormData): Promise<void> => {
+        const endpoint: string = '/payment/redeem';
+        return withRetry(token, (token) => api.post(endpoint, data, { token: token }));
+    }
+
     const buySponsorship = async (token: string, data: DonationFormData): Promise<SponsorshipPurchaseReturn> => {
         const endpoint: string = '/payment/stripe/sponsorship';
         return withRetry(token, (token) => api.post(endpoint, data, { token: token }));
@@ -32,6 +37,6 @@ export const createSponsorshipService = (api: ApiClient, withRetry: WithRetry) =
         return withRetry(token, (token) => api.post(endpoint, { token: token }));
     }
 
-    return { buySponsorship, verifyPaymentStatus };
+    return { redeemSponsorship, buySponsorship, verifyPaymentStatus };
 
 }

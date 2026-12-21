@@ -15,7 +15,7 @@ export const Paragraph = ({ status, ...rest }: ParagraphProps) => (
             aria-hidden={status !== 'pending'}
             className={clsx(
                 'center w-full text-center',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-100',
                 status === 'pending' ? 'opacity-100' : 'pointer-events-none opacity-0'
             )}
         >
@@ -25,7 +25,7 @@ export const Paragraph = ({ status, ...rest }: ParagraphProps) => (
             aria-hidden={status !== 'success'}
             className={clsx(
                 'center w-full text-center',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-[666ms]',
                 status === 'success' ? 'opacity-100' : 'pointer-events-none opacity-0'
             )}
         >
@@ -43,7 +43,7 @@ export const Paragraph = ({ status, ...rest }: ParagraphProps) => (
             aria-hidden={status !== 'failed'}
             className={clsx(
                 'center w-full text-center',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-[666ms]',
                 status === 'failed' ? 'opacity-100' : 'pointer-events-none opacity-0'
             )}
         >

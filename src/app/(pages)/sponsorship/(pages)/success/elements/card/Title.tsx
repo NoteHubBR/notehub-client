@@ -13,7 +13,7 @@ export const Title = ({ status, ...rest }: TitleProps) => (
             aria-hidden={status !== 'pending'}
             className={clsx(
                 'center w-full text-center dark:text-midlight text-middark',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-100',
                 status === 'pending' ? 'opacity-100' : 'pointer-events-none opacity-0'
             )}
         >
@@ -23,7 +23,7 @@ export const Title = ({ status, ...rest }: TitleProps) => (
             aria-hidden={status !== 'success'}
             className={clsx(
                 'center w-full text-center dark:text-secondary text-primary',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-[666ms]',
                 status === 'success' ? 'opacity-100' : 'pointer-events-none opacity-0'
             )}
         >
@@ -33,7 +33,7 @@ export const Title = ({ status, ...rest }: TitleProps) => (
             aria-hidden={status !== 'failed'}
             className={clsx(
                 'center w-full text-center dark:text-yellow-600 text-yellow-500',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-[666ms]',
                 status === 'failed' ? 'opacity-100' : 'pointer-events-none opacity-0'
             )}
         >

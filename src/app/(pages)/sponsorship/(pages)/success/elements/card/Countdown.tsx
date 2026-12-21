@@ -10,7 +10,7 @@ export const Countdown = ({ status, countdown, ...rest }: CountdownProps) => (
         className={clsx(
             'relative w-full h-[20px] rounded',
             'font-medium text-sm',
-            'transition-colors ease-linear duration-500',
+            'transition-colors ease-linear duration-100',
             status === 'pending'
                 ? 'overflow-hidden dark:bg-middark bg-midlight'
                 : 'overflow-visible bg-transparent',
@@ -32,7 +32,7 @@ export const Countdown = ({ status, countdown, ...rest }: CountdownProps) => (
             className={clsx(
                 'center w-full',
                 'text-center dark:text-secondary text-primary',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-[666ms]',
                 status === 'success' ? 'opacity-100' : 'opacity-0'
             )}
         >
@@ -43,7 +43,7 @@ export const Countdown = ({ status, countdown, ...rest }: CountdownProps) => (
             className={clsx(
                 'center w-full',
                 'text-center dark:text-yellow-500 text-yellow-500',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-[666ms]',
                 status === 'failed' ? 'opacity-100' : 'opacity-0'
             )}
         >

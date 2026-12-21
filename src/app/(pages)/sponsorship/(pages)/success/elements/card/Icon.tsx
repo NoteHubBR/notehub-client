@@ -15,7 +15,7 @@ export const Icon = ({ status }: IconProps) => (
             size={50}
             className={clsx(
                 'center ',
-                'transition-opacity ease-linear duration-500',
+                'transition-opacity ease-linear duration-100',
                 status === 'pending' ? 'opacity-100' : 'pointer-events-none opacity-0'
             )}
         />
@@ -26,7 +26,7 @@ export const Icon = ({ status }: IconProps) => (
                 size={65}
                 className={clsx(
                     'dark:text-secondary text-primary dark:fill-secondary/25 fill-primary/25',
-                    'origin-center transition-all ease-linear duration-500',
+                    'origin-center transition-all ease-linear duration-[666ms]',
                     status === 'success' ? 'scale-100 opacity-100' : 'pointer-events-none scale-0 opacity-0')}
             />
         </figure>
@@ -37,7 +37,7 @@ export const Icon = ({ status }: IconProps) => (
                 size={65}
                 className={clsx(
                     'dark:text-yellow-600 text-yellow-500 dark:fill-yellow-600/25 fill-yellow-500/25',
-                    'origin-center transition-all ease-linear duration-500',
+                    'origin-center transition-all ease-linear duration-[666ms]',
                     status === 'failed' ? 'scale-100 opacity-100' : 'pointer-events-none scale-0 opacity-0')}
             />
         </figure>

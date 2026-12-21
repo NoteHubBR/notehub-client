@@ -6,3 +6,4 @@ export * from './GreaterThanOrEqual';
 export * from './Period';
 export * from './Benefits';
 export * from './Benefit';
+export * from './Option';

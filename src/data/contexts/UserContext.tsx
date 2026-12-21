@@ -76,7 +76,7 @@ export const UserProvider = (props: any) => {
 
     const updateUser = useCallback((user: Partial<User>) => {
         if (state.user) {
-            const { avatar, banner, profile_private, username, display_name, message } = user;
+            const { avatar, banner, profile_private, username, display_name, message, sponsor } = user;
             if (username) {
                 updateActions(state.user.username, username);
                 updateDrafts(state.user.username, username);
@@ -91,7 +91,8 @@ export const UserProvider = (props: any) => {
                         profile_private: profile_private ?? prev.user.profile_private,
                         username: username ?? prev.user.username,
                         display_name: display_name ?? prev.user.display_name,
-                        message: message ?? prev.user.message
+                        message: message ?? prev.user.message,
+                        sponsor: sponsor ?? prev.user.sponsor,
                     } as User
                 })
                 return prev;
