@@ -1,5 +1,6 @@
 import { createApiClient } from '@/api';
 import { createAuthService } from './auth';
+import { createChatService } from './chat';
 import { createCommentQuery } from './comment';
 import { createCommentService } from './comment';
 import { createFeedQuery } from './feed';
@@ -44,6 +45,7 @@ export const createServices = (device: string, token: string | null, updateToken
         flameService: createFlameService(privateApi, tokenService.withRetry),
         commentService: createCommentService(privateApi, tokenService.withRetry),
         replyService: createReplyService(privateApi, tokenService.withRetry),
+        chatService: createChatService(privateApi, tokenService.withRetry),
     }
 }
 

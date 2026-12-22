@@ -1,4 +1,4 @@
-import { CookieConsent, ProgressBar, SplashScreen } from '@/components';
+import { Chat, CookieConsent, ProgressBar, SplashScreen } from '@/components';
 import { Device } from '@/components/devices';
 import { Providers } from './providers';
 import { Template } from '@/components/templates';
@@ -10,6 +10,7 @@ const layout = (props: any) => {
             <ProgressBar />
             <SplashScreen />
             <CookieConsent />
+            <Chat />
             <Template.Container className="flex flex-col">
                 <Desktop.Navbar />
                 <Mobile.Navbar />

@@ -32,8 +32,8 @@ export const Card = ({ token, ...rest }: CardProps) => {
                     <H5>Seja eternizado como patrocinador e obtenha benefícios exclusivos.</H5>
                 </header>
                 <Benefits>
-                    <Benefit>Prioridade nas sugestões</Benefit>
                     <Benefit>Distintivo exclusivo</Benefit>
+                    <Benefit.Icon>Gent IA</Benefit.Icon>
                     <Benefit>Avatar animado</Benefit>
                 </Benefits>
                 {option === null && (

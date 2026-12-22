@@ -8,7 +8,7 @@ import { IconEyeOff, IconLock, IconNotesOff, IconPictureInPicture } from '@table
 import { Section } from '../components/Section';
 import { Skeleton } from './skeleton';
 import { Template } from '@/components/templates';
-import { useApi, useFullscreen, usePiP, useTitle, useUser } from '@/data/hooks';
+import { useApi, useChat, useFullscreen, usePiP, useTitle, useUser } from '@/data/hooks';
 import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 
@@ -18,6 +18,7 @@ const Page = () => {
 
     const { isMounted, token, user } = useUser();
     const { setTitle } = useTitle();
+    const { addFromNote, clearNote } = useChat();
 
     const { username, name } = useParams<{ username: string; name: string }>();
 
@@ -73,7 +74,9 @@ const Page = () => {
             ? prev
             : null
         )
-    }, [response])
+        addFromNote(note);
+        return () => clearNote();
+    }, [response, addFromNote])
 
     const { ref: ref, isSupported: fullscreenSupported, isFullscreen, toggle: toggleFullscreen, } = useFullscreen<HTMLFormElement>();
     const { isSupported: pipWindowSupported, open: openPiP, pipWindow } = usePiP();

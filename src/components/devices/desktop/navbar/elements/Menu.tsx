@@ -1,13 +1,17 @@
 'use client';
 
 import { IconMenu2 } from "@tabler/icons-react";
-import { useStore, useUser } from "@/data/hooks";
+import { useHotkeys, useStore, useUser } from "@/data/hooks";
 
 export const Menu = (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => {
 
     const { setActions, isMenuOpen } = useStore();
-
     const { user } = useUser();
+
+    useHotkeys([{
+        combo: 'mod+b',
+        handler: () => setActions({ isMenuOpen: !isMenuOpen(user) }, user?.username)
+    }], { enabled: !!user })
 
     return (
         <button

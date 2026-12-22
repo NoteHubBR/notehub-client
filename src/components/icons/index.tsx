@@ -1,7 +1,15 @@
+import { Dev } from "./Dev";
 import { Dots } from "./Dots";
+import { Gentia } from './Gentia';
 import { Loading } from "./Loading";
 import { Logo } from "./Logo";
 import { Sponsor } from "./Sponsor";
-import { Dev } from "./Dev";
 
-export const Icon = { Logo, Sponsor, Dev, Loading, Dots };
+export const Icon = {
+    Dev,
+    Dots,
+    Gentia,
+    Loading,
+    Logo,
+    Sponsor,
+}

@@ -1,4 +1,7 @@
 export * from './useApi';
+export * from './useChat';
+export * from './useChatCountdown';
+export * from './useChatHealth';
 export * from './useCrypto';
 export * from './useDebounce';
 export * from './useDrafts';
@@ -6,6 +9,7 @@ export * from './useFlames';
 export * from './useFollowing';
 export * from './useFullscreen';
 export * from './useHistory';
+export * from './useHotkeys';
 export * from './useIdentities';
 export * from './useLoading';
 export * from './useNotes';

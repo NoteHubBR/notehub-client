@@ -1,13 +1,146 @@
-export interface Items {
+export interface Link {
+    id: string;
+    label: string;
+}
+
+export interface Item {
     id: string;
     keywords: string[];
     question: string;
     answer: React.ReactNode;
+    links?: Link[];
     useSupport?: boolean;
     new?: boolean;
 }
 
-export const items: Items[] = [
+export const items: Item[] = [
+    {
+        id: 'gentia',
+        keywords: [
+            'ai', 'ia', 'inteligência', 'artificial',
+            'gent', 'gentia', 'gentio',
+            'corva', 'corvinha', 'corvinho',
+            'crow', 'raven', 'agent', 'agente',
+            'chat', 'assistant', 'assistente',
+        ],
+        question: 'Gent IA',
+        answer: (
+            <div className='[&_strong]:font-semibold [&_strong]:text-inverted [&_span]:text-primary'>
+                <p>
+                    A <strong>Gent</strong> é a inteligência artificial pessoal
+                    dos usuários patrocinadores do projeto. Treinada para interpretar
+                    as informações públicas disponíveis no aplicativo, ela auxilia na
+                    descoberta, compreensão e recomendação de notas, esclarece dúvidas
+                    gerais e apresenta rotas e funcionalidades disponíveis.
+                </p>
+                <br />
+                <p>
+                    Sua janela de contexto comporta até 10 conversas, com um limite
+                    de 5 respostas e 5 perguntas. Esse contexto é temporário e
+                    reiniciado sempre que a página é atualizada. A <strong>IA</strong> foi instruída
+                    a não fornecer informações sobre outros usuários.
+                </p>
+                <br />
+                <p>
+                    A <strong>Agente</strong> não possui acesso prévio a notas ocultas
+                    ou criptografadas. Quando uma nota recebe algum desses atributos,
+                    seu conteúdo é removido dos vetores de incorporação utilizados
+                    pela inteligência artificial, impedindo sua recuperação por
+                    meio da busca semântica.
+                </p>
+                <br />
+                <p>
+                    A <strong>Corvinha</strong> também respeita a lei de mutualidade
+                    aplicada aos relacionamentos privados. O acesso a notas
+                    compartilhadas em perfis privados considera o identificador
+                    único do usuário que realiza a consulta, preservando a
+                    reciprocidade das relações e impedindo que usuários não
+                    mútuos acessem conteúdos que não lhes foram disponibilizados.
+                </p>
+                <br />
+                <p>
+                    A <strong>Gent</strong> permite indexar notas de duas naturezas:
+                    notas públicas de outros usuários e notas pessoais. Em ambos os
+                    casos, a indexação depende de uma ação explícita, não ocorrendo
+                    automaticamente pela simples navegação no aplicativo.
+                </p>
+                <br />
+                <p>
+                    Para <span>notas públicas de outros usuários</span>, é necessário
+                    estar na rota da respectiva nota para que a opção de indexação
+                    seja disponibilizada. Ainda assim, sua execução depende da
+                    seleção expressa dessa opção pelo usuário. Apenas visitar
+                    a nota não concede à <strong>Gent</strong> acesso ao seu conteúdo.
+                </p>
+                <br />
+                <p>
+                    Para <span>notas pessoais</span>, existem duas possibilidades:
+                    a indexação pode ser solicitada a partir da própria rota da nota
+                    ou por meio do botão específico de indexação, disponível
+                    independentemente da navegação até ela.
+                </p>
+                <br />
+                <p>
+                    Durante o processamento, a <strong>Gent</strong> tem acesso
+                    ao conteúdo da nota para realizar sua interpretação e indexação.
+                    Concluída a operação, esse acesso temporário é encerrado.
+                    Notas ocultas ou criptografadas não têm seu conteúdo incorporado
+                    aos vetores de busca, preservando sua restrição de acesso.
+                </p>
+            </div>
+        ),
+        links: [{ id: 'sponsors', label: 'Patrocinador' }],
+        new: true
+    },
+    {
+        id: 'sponsors',
+        keywords: [
+            'sponsors', 'sponsor', 'sponsorship', 'patrocinador',
+            'patrocinadores', 'patrocínio', 'patrocionio', 'patrocinar',
+            'apoiar', 'apoio', 'doação', 'doar',
+            'verificado', 'premium', 'gif', 'distintivo', 'badge',
+            'gent', 'gentia',
+        ],
+        question: 'Patrocinador',
+        answer: (
+            <>
+                <p>
+                    Usuários que colaborarem com o aplicativo ou doarem a partir de <strong>R$ 0,50</strong> ao projeto se tornam patrocinadores vitalícios,
+                    com acesso a benefícios exclusivos.
+                </p>
+                <br />
+                <p>Benefícios de patrocinador:</p>
+                <br />
+                <ul>
+                    <li>
+                        • Acesso à Gent IA
+                    </li>
+                    <li>
+                        • Prioridade no atendimento de sugestões e novas funcionalidades
+                    </li>
+                    <li>
+                        • Distintivo exclusivo ao lado do nome e no cartão de perfil
+                    </li>
+                    <li>
+                        • Upload de imagens GIF até 12MB
+                    </li>
+                </ul>
+                <br />
+                <p>Em breve:</p>
+                <br />
+                <ul>
+                    <li className="dark:text-midlight/50 text-middark/50">
+                        • Sistema de presentes de patrocínio entre usuários
+                    </li>
+                    <li className="dark:text-midlight/50 text-middark/50">
+                        • Opção para ocultar o distintivo de patrocinador publicamente
+                    </li>
+                </ul>
+            </>
+        ),
+        links: [{ id: 'gentia', label: 'Gent IA' }],
+        new: true
+    },
     {
         id: 'shortcuts',
         keywords: ['atalho', 'atalhos', 'shortcuts', 'teclas',],
@@ -19,16 +152,21 @@ export const items: Items[] = [
                     Diálogos para confirmação de ação não aparecem quando um atalho é utilizado, portanto, tenha cuidado ao utilizá-los.
                 </p>
                 <br />
-                <p>Atalhos disponíveis para notas:</p>
+                <p>Atalhos disponíveis: <strong className='font-medium dark:text-middark text-midlight'>
+                    mod = Ctrl/Cmd
+                </strong>
+                </p>
                 <ul className='list-disc list-inside my-2 [&_strong]:dark:text-secondary [&_strong]:text-primary'>
-                    <li><strong>Ctrl + Alt + C</strong> {'->'} Centralizar</li>
-                    <li><strong>Alt + Z</strong> {'->'} Tela Cheia</li>
-                    <li><strong>Alt + X</strong> {'->'} Picture-in-Picture</li>
-                    <li><strong>Alt + C</strong> {'->'} Descriptografar</li>
-                    <li><strong>Ctrl + E</strong> {'->'} Editar</li>
-                    <li>{'(Editando)'} <strong>Ctrl + Q</strong> {'->'} Cancelar edição</li>
-                    <li>{'(Editando)'} <strong>Ctrl + S</strong> {'->'} Salvar Edição</li>
-                    <li><strong>Ctrl + D</strong> {'->'} Deletar</li>
+                    <li>{'(Global)'} {'(Patrocinador)'} <strong>Shift + G</strong> {'->'} controlar chat</li>
+                    <li>{'(Global)'} <strong>Mod + B</strong> {'->'} controlar barra lateral</li>
+                    <li>{'(Nota)'} <strong>Shift + C</strong> {'->'} centralizar</li>
+                    <li>{'(Nota)'} <strong>Shift + F</strong> {'->'} tela Cheia</li>
+                    <li>{'(Nota)'} <strong>Shift + X</strong> {'->'} picture-in-Picture</li>
+                    <li>{'(Nota)'} <strong>Shift + D</strong> {'->'} descriptografar</li>
+                    <li>{'(Nota)'} <strong>Mod + E</strong> {'->'} editar</li>
+                    <li>{'(Nota)'} {'(Editando)'} <strong>Mod + Q</strong> {'->'} cancelar edição</li>
+                    <li>{'(Nota)'} {'(Editando)'} <strong>Mod + S</strong> {'->'} salvar edição</li>
+                    <li>{'(Nota)'} <strong>Mod + Shift + D</strong> {'->'} deletar</li>
                 </ul>
             </>
         ),
@@ -127,48 +265,6 @@ export const items: Items[] = [
         )
     },
     {
-        id: 'sponsors',
-        keywords: [
-            "sponsors", "sponsor", "sponsorship", "patrocinador", "patrocinadores", "patrocínio", "patrocionio", "patrocinar",
-            "apoiar", "apoio", "doação", "doar",
-            "verificado", "premium", "gif", "distintivo", "badge"
-        ],
-        question: 'Patrocinador',
-        answer: (
-            <>
-                <p>
-                    Usuários que colaborarem com o aplicativo ou doarem a partir de <strong>R$ 0,50</strong> ao projeto se tornam patrocinadores vitalícios,
-                    com acesso a benefícios exclusivos.
-                </p>
-                <br />
-                <p>Benefícios de patrocinador:</p>
-                <br />
-                <ul>
-                    <li>
-                        • Prioridade no atendimento de sugestões e novas funcionalidades
-                    </li>
-                    <li>
-                        • Distintivo exclusivo ao lado do nome e no cartão de perfil
-                    </li>
-                    <li>
-                        • Upload de imagens GIF até 12MB
-                    </li>
-                </ul>
-                <br />
-                <p>Em breve:</p>
-                <br />
-                <ul>
-                    <li className="dark:text-midlight/50 text-middark/50">
-                        • Sistema de presentes de patrocínio entre usuários
-                    </li>
-                    <li className="dark:text-midlight/50 text-middark/50">
-                        • Opção para ocultar o distintivo de patrocinador publicamente
-                    </li>
-                </ul>
-            </>
-        )
-    },
-    {
         id: 'privacy',
         keywords: ["privacy", "privacidade", "visibilidade", "conta", "perfil", "privado", "privar"],
         question: 'Privacidade',
@@ -251,7 +347,6 @@ export const items: Items[] = [
                 </p>
             </>
         ),
-        new: true
     },
     {
         id: 'hiddenNotes',
@@ -270,7 +365,6 @@ export const items: Items[] = [
                 </p>
             </>
         ),
-        new: true
     },
     {
         id: 'ghostNotes',
@@ -292,7 +386,6 @@ export const items: Items[] = [
                 </p>
             </>
         ),
-        new: true
     },
     {
         id: 'closedNotes',

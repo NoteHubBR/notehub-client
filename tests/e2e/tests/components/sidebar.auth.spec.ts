@@ -26,6 +26,17 @@ test.describe('Sidebar', () => {
 
     test.describe('visibility', () => {
 
+        test('should toggle the sidebar with the Mod+B shortcut', async () => {
+            const initialState = await sidebar.root.getAttribute('data-state');
+            await sidebar.page.keyboard.press('Control+b');
+            await expect(sidebar.root).toHaveAttribute(
+                'data-state',
+                initialState === 'minimized' ? 'maximized' : 'minimized',
+            );
+            await sidebar.page.keyboard.press('Control+b');
+            await expect(sidebar.root).toHaveAttribute('data-state', initialState!);
+        })
+
         test('should open the sidebar', async () => {
             await sidebar.navbar.click(sidebar.navbar.sidebarButton);
             await expect(sidebar.root).toHaveAttribute('data-state', 'maximized');

@@ -86,10 +86,15 @@ const config: Config = {
             transform: 'translateX(100%)'
           }
         },
+        'bubble-in': {
+          from: { opacity: '0', transform: 'scale(0.96) translateY(4px)' },
+          to: { opacity: '1', transform: 'scale(1) translateY(0)' },
+        },
       },
       animation: {
         'background-spin': 'background-spin 3s linear infinite',
         'shiny': 'shiny 2211ms linear infinite',
+        'bubble-in': 'bubble-in 200ms ease-out',
       },
       backgroundImage: {
         'encrypted-dark': `radial-gradient(ellipse 111px 1px at 50% 100%, rgb(var(--primary)), ${colors.neutral[800]})`,

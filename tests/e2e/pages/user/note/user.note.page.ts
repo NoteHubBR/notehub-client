@@ -66,6 +66,10 @@ export class NotePage {
         await expect(this.markdownEditor).toBeVisible();
     }
 
+    async pressShortcut(shortcut: string) {
+        await this.page.keyboard.press(shortcut);
+    }
+
     async fillMarkdown(markdown: string) {
         await this.markdownEditor.fill(markdown);
     }

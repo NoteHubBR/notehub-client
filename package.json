@@ -12,6 +12,7 @@
     "test:e2e:debug": "playwright test --debug"
   },
   "dependencies": {
+    "@ariakit/react": "^0.4.44",
     "@codemirror/commands": "^6.10.3",
     "@codemirror/lang-markdown": "^6.5.0",
     "@codemirror/state": "^6.6.0",
@@ -42,6 +43,7 @@
     "markdown-it-mark": "^4.0.0",
     "markdown-it-sub": "^2.0.0",
     "markdown-it-sup": "^2.0.0",
+    "motion": "^15.0.2",
     "next": "^16.2.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",

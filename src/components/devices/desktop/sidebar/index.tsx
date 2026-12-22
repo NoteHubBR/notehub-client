@@ -1,6 +1,6 @@
 'use client';
 
-import { IconArrowRight, IconCompass, IconFlame, IconHome, IconNotes, IconPlus, IconUserCircle } from "@tabler/icons-react";
+import { IconArrowRight, IconCompass, IconFlame, IconHelp, IconHome, IconNotes, IconPlus, IconUserCircle } from "@tabler/icons-react";
 import { shouldRenderNavbarAndSidebar, User } from "@/core";
 import { Sidebar as Sb } from "./elements";
 import { useLoading, useScreen, useStore, useUser } from "@/data/hooks";
@@ -20,6 +20,7 @@ const Minimized = ({ user }: { user: User }) => {
             <Sb.Shortcut href={`/${user.username}`} icon={<IconUserCircle size={27} />} text="Você" />
             <Sb.Shortcut href={`/${user.username}/notes`} icon={<IconNotes size={27} />} text="Notas" />
             <Sb.Shortcut href="/search" icon={<IconCompass size={27} />} text="Explorar" />
+            <Sb.Shortcut href="/help" icon={<IconHelp size={27} />} text="Ajuda" />
         </aside>
     )
 }
