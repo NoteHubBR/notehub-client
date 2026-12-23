@@ -16,6 +16,7 @@ const TITLES: [string, TitleResolver][] = [
     [Routes.SENT, 'E-mail enviado'],
     [Routes.ACTIVATE, 'Ativar conta'],
     [Routes.SPONSORSHIP, 'Apoio'],
+    [Routes.SPONSORSHIP_REDEEMED, 'Obrigado'],
     [Routes.SPONSORSHIP_SUCCESS, 'Obrigado'],
     [Routes.SEARCH_DESKTOP, 'Pesquisar'],
     [Routes.SEARCH_MOBILE, 'Pesquisar'],

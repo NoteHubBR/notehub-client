@@ -23,6 +23,45 @@ export interface Release {
 
 export const releases: Release[] = [
     {
+        id: '23',
+        version: 'v4',
+        date: '22/12/26 9:23',
+        scope: 'server & client',
+        title: 'Dezembro 22, 2026',
+        summary: 'Gent IA',
+        entries: [
+            {
+                type: 'feat',
+                pr: 25,
+                merged: true,
+                hash: '92be78b652f8b6f55a517a36e3e784002b50c83f',
+                desc: 'Agora é possível se tornar patrocinador através de um código de resgate.'
+            },
+            {
+                type: 'feat',
+                pr: 25,
+                merged: true,
+                hash: 'f17ee7345873037ad91b1a09f663c44d37bbd69b',
+                desc: (
+                    <>
+                        Patrocinadores agora têm acesso à corvinha Gent IA, nossa inteligência artificial.
+                        Ela auxilia na descoberta, compreensão e recomendação de notas, esclarece dúvidas
+                        gerais e apresenta rotas e funcionalidades disponíveis.
+                        <br />
+                        <br />
+                        <Link
+                            href='/help'
+                            onClick={scrollTo('gentia')}
+                            className='underline dark:text-secondary text-primary'
+                        >
+                            Saiba mais
+                        </Link>
+                    </>
+                )
+            },
+        ]
+    },
+    {
         id: '22',
         version: 'v3.7.1',
         date: '26/11/26 17:22',

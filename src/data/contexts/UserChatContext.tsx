@@ -38,8 +38,8 @@ export const UserChatProvider = ({ children }: { children: React.ReactNode }) =>
     const [context, setContext] = useState<Chat['context']>([]);
     const [history, setHistory] = useState<Chat['history']>([{
         role: 'ASSISTANT',
-        content: 'Salve, como posso te ajudar?',
-        links: [],
+        content: 'Salve, como posso te ajudar? Lembrando que suas mensagens e as notas anexadas são processadas pelo Google para gerar as respostas, então evite compartilhar dados sensíveis.',
+        links: [{ type: 'HELP', target: 'gentia' }],
     }]);
 
     const noteIdRef = useRef<Chat['noteId']>(null);

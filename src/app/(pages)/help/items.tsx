@@ -46,7 +46,10 @@ export const items: Item[] = [
                     ou criptografadas. Quando uma nota recebe algum desses atributos,
                     seu conteúdo é removido dos vetores de incorporação utilizados
                     pela inteligência artificial, impedindo sua recuperação por
-                    meio da busca semântica.
+                    meio da busca semântica. Ao anexar uma nota ao chat, porém,
+                    a <strong>Gent</strong> lê o conteúdo dela, inclusive o de notas ocultas que sejam suas,
+                    e o envia ao Google. No caso de notas criptografadas, ela recebe apenas o conteúdo cifrado,
+                    sem conseguir interpretá-lo.
                 </p>
                 <br />
                 <p>
@@ -86,6 +89,13 @@ export const items: Item[] = [
                     Concluída a operação, esse acesso temporário é encerrado.
                     Notas ocultas ou criptografadas não têm seu conteúdo incorporado
                     aos vetores de busca, preservando sua restrição de acesso.
+                </p>
+                <br />
+                <p>
+                    Para gerar as respostas, suas mensagens e os trechos de notas usados como
+                    contexto são enviados ao <strong>Google</strong> (Gemini API). Atualmente utilizamos
+                    o plano gratuito, em que o Google pode usar esse conteúdo para melhorar seus produtos
+                    e revisores humanos podem lê-lo. Evite compartilhar dados sensíveis ou de terceiros.
                 </p>
             </div>
         ),
@@ -279,6 +289,12 @@ export const items: Item[] = [
                     Quando sua conta está privada, apenas mútuos podem visualizar suas notas, suas chamas, seus seguidores
                     e quem você segue — salvo notas ocultas.
                 </p>
+                <br />
+                <p>
+                    A <strong>Gent</strong> respeita essas configurações: só acessa notas públicas ou de
+                    perfis privados com os quais haja mutualidade. Notas ocultas só são acessadas se você
+                    mesmo as anexar a uma conversa.
+                </p>
             </>
         )
     },
@@ -355,13 +371,18 @@ export const items: Item[] = [
         answer: (
             <>
                 <p>
-                    Notas ocultas são visíveis apenas para quem as criou, e não contabilizam na contagem total de notas.
+                    Notas ocultas são visíveis apenas para quem as criou e não são contabilizadas na contagem total de notas do perfil.
                 </p>
                 <br />
                 <p>
                     Nas listagens, o conteúdo de uma nota oculta aparece desfocado para evitar exposição acidental.
                     Para revelá-lo, mantenha o clique (ou o toque) pressionado sobre a nota. Repetir este processo aplicará o desfoque outra vez.
                     Ao soltar, a nota não é aberta.
+                </p>
+                <br />
+                <p>
+                    Notas ocultas não são indexadas pela Gent. Porém, se você anexar uma nota oculta a uma
+                    conversa, o conteúdo dela será lido pela Gent e enviado ao Google para gerar a resposta.
                 </p>
             </>
         ),

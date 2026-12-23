@@ -26,7 +26,7 @@ export const terms: Term[] = [
     },
     {
         title: 'Uso Aceitável',
-        description: 'Ao utilizar o NoteHub, você concorda em não: (i) utilizar a Plataforma para fins ilícitos ou que violem direitos de terceiros; (ii) tentar acessar sem autorização contas, dados ou sistemas de outros usuários; (iii) praticar engenharia reversa ou tentar extrair o código-fonte da Plataforma; (iv) distribuir vírus, malware ou código malicioso; (v) utilizar bots, scrapers ou automações não autorizadas; (vi) praticar spam, assédio ou qualquer conduta abusiva. O descumprimento pode resultar em bloqueio, banimento ou encerramento da conta.'
+        description: 'Ao utilizar o NoteHub, você concorda em não: (i) utilizar a Plataforma para fins ilícitos ou que violem direitos de terceiros; (ii) tentar acessar sem autorização contas, dados ou sistemas de outros usuários; (iii) praticar engenharia reversa ou tentar extrair o código-fonte da Plataforma; (iv) distribuir vírus, malware ou código malicioso; (v) utilizar bots, scrapers ou automações não autorizadas; (vi) praticar spam, assédio ou qualquer conduta abusiva; e (vii) tentar manipular a Gent para obter informações de outros usuários ou burlar suas restrições de acesso. O descumprimento pode resultar em bloqueio, banimento ou encerramento da conta.'
     },
     {
         title: 'Notas e Conteúdo do Usuário',
@@ -50,7 +50,11 @@ export const terms: Term[] = [
     },
     {
         title: 'Patrocínio e Doações',
-        description: 'O NoteHub oferece uma funcionalidade opcional de patrocínio, processada via Stripe, na qual o usuário pode contribuir com valor de sua escolha, respeitado o mínimo de R$ 0,50 definido pela política da Stripe. Ao doar a partir desse valor, o usuário se torna patrocinador vitalício, com acesso a: prioridade no atendimento de sugestões e novas funcionalidades; distintivo exclusivo ao lado do nome e no cartão de perfil; e upload de imagens em GIF de até 12MB. Está previsto, mas ainda não disponível, um sistema de presentes de patrocínio entre usuários e uma opção para ocultar o distintivo publicamente. Doações têm caráter voluntário e não configuram assinatura com garantia de contraprestação específica além dos benefícios aqui descritos, podendo estes ser alterados a qualquer momento mediante aviso na Plataforma.'
+        description: 'O NoteHub oferece uma funcionalidade opcional de patrocínio, processada via Stripe, na qual o usuário pode contribuir com valor de sua escolha, respeitado o mínimo de R$ 0,50 definido pela política da Stripe. Ao doar a partir desse valor, o usuário se torna patrocinador vitalício, com acesso a: prioridade no atendimento de sugestões e novas funcionalidades; distintivo exclusivo ao lado do nome e no cartão de perfil; avatar animado; upload de imagens em GIF de até 12MB; e acesso à Gent, inteligência artificial pessoal. O status de patrocinador vitalício também pode ser obtido pelo resgate de um código gratuito, quando disponibilizado pelo NoteHub; cada código é de uso único. Está previsto, mas ainda não disponível, um sistema de presentes de patrocínio entre usuários e uma opção para ocultar o distintivo publicamente. Doações têm caráter voluntário e não configuram assinatura com garantia de contraprestação específica além dos benefícios aqui descritos, podendo estes ser alterados a qualquer momento mediante aviso na Plataforma.'
+    },
+    {
+        title: 'Inteligência Artificial (Gent)',
+        description: 'A Gent é um recurso automatizado, disponível aos usuários patrocinadores, que auxilia na descoberta e compreensão de notas e funcionalidades. Suas respostas são geradas por modelo de linguagem e podem conter erros ou imprecisões, não devendo ser tratadas como aconselhamento profissional. Você não deve enviar dados sensíveis, confidenciais ou de terceiros nas conversas. Ao anexar uma nota, seu conteúdo, inclusive o de notas ocultas, é lido pela Gent e enviado ao Google, portanto evite anexar notas com informações sensíveis. A indexação de notas depende de ação expressa sua. Os limites de uso, como o tamanho do contexto da conversa, podem ser alterados a qualquer momento. O tratamento dos dados utilizados pela Gent está descrito na Política de Privacidade.'
     },
     {
         title: 'Bloqueio e Banimento',
